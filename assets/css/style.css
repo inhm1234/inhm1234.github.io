@@ -741,6 +741,8 @@ a.pill:hover { filter: brightness(0.96); }
 .post-body img { border-radius: 16px; border: 1px solid var(--line); }
 .post-body figure.shot { margin: 1.6em auto; text-align: center; }
 .post-body figure.shot img { display: block; width: 100%; max-width: 320px; margin: 0 auto; }
+.post-body figure.shot.mid img { max-width: 480px; }
+.post-body figure.shot.wide img { max-width: 660px; }
 .post-body figure.shot figcaption { margin-top: 8px; font-size: 0.84rem; line-height: 1.55; color: var(--ink-faint); }
 .post-body hr { border: none; border-top: 1px dashed var(--line-strong); margin: 2.2em 0; }
 
