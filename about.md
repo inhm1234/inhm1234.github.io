@@ -17,6 +17,12 @@ eyebrow: "ABOUT"
 - 🛠️ **IT·AI** — 직접 써 본 도구와 AI, 웹·앱 이야기
 - 🌿 **일상·정보** — 생활에 도움이 되는 정보와 잔잔한 일상 기록
 
+## 운영자와 문의
+
+- 운영자: 상상둥 (IHM Studio)
+- 이메일: [a01063173324@gmail.com](mailto:a01063173324@gmail.com)
+- 개인정보처리방침: [개인정보처리방침](/privacy/)
+
 ## 찾아오시는 길
 
 - GitHub: [@inhm1234](https://github.com/inhm1234)
