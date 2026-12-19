@@ -1,0 +1,88 @@
+---
+layout: default
+---
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">IHM Studio · 상상둥의 작업실</p>
+    <h1 class="hero-title">만들고, 걷고,<br><span class="hl">기록하는 곳</span></h1>
+    <p class="hero-lead">1인 개발자 <strong>상상둥</strong>이 만들고 있는 게임과 이것저것 써 본 것들을 조용히 쌓아 가는 작업실입니다.</p>
+  </div>
+  <div class="hero-stamp" aria-hidden="true">
+    <span class="stamp-emoji">🧭</span>
+    <span class="stamp-text">since 2026<br>Seoul · 시흥</span>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="featured-title">
+  <div class="featured-card">
+    <div class="featured-body">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 지금 테스트 참여자 모집 중 · 3일, 2~5명</p>
+      <h2 class="featured-title" id="featured-title">전투 없이 서울을 걷는 방치형 게임<br><span class="hl">〈여행자 키우기〉</span> 시안</h2>
+      <p class="featured-desc">떠나지 못하는 나 대신, 나의 여행자가 서울을 여행하고 돌아와 여행을 가져다줍니다. 설치 없이 모바일 브라우저에서 바로 실행해요.</p>
+      <ul class="chips" aria-label="게임 특징">
+        <li>📍 서울 4곳</li>
+        <li>🚶 실제 거리만큼 걷기</li>
+        <li>📒 수첩·단골</li>
+        <li>🚫 전투·숙제·결제 없음</li>
+      </ul>
+      <div class="featured-actions">
+        <a class="btn btn-primary" href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">▶ 시안 플레이해 보기</a>
+        <a class="btn btn-ghost" href="{{ '/blog/2026/12/19/traveler-game-tester/' | relative_url }}">테스트 안내 보기</a>
+        <a class="btn btn-text" href="{{ '/traveler/' | relative_url }}">게임 소개 →</a>
+      </div>
+    </div>
+    <div class="featured-art" aria-hidden="true">
+      <div class="map-card">
+        <span class="pin pin-1">🏯<small>광화문</small></span>
+        <span class="pin pin-2">🏮<small>북촌</small></span>
+        <span class="pin pin-3">🌅<small>여의도</small></span>
+        <span class="pin pin-4">🎸<small>홍대</small></span>
+        <svg class="map-path" viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M58 188 C 86 130, 150 148, 160 96 S 232 70, 226 38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+          <path d="M58 188 C 120 210, 190 196, 232 152" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+          <circle cx="58" cy="188" r="8" fill="currentColor"/>
+        </svg>
+        <span class="traveler-badge">🎒</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="recent-title">
+  <div class="section-head">
+    <h2 id="recent-title">최근 글</h2>
+    <a class="more-link" href="{{ '/posts/' | relative_url }}">전체 글 보기 →</a>
+  </div>
+  {% if site.posts.size > 0 %}
+  <div class="post-grid">
+    {% for post in site.posts limit: 12 %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">아직 글이 없어요. 곧 첫 글을 올립니다 🌱</p>
+  {% endif %}
+</section>
+
+<section class="wrap section" aria-labelledby="cats-title">
+  <div class="section-head">
+    <h2 id="cats-title">주제별로 보기</h2>
+    <a class="more-link" href="{{ '/categories/' | relative_url }}">카테고리 전체 →</a>
+  </div>
+  <div class="cat-grid">
+    {% for cat in site.data.categories %}
+      {% assign cat_posts = site.categories[cat.name] %}
+      {% assign cat_url = '/category/' | append: cat.slug | append: '/' %}
+      <a class="cat-card" href="{{ cat_url | relative_url }}">
+        <span class="cat-emoji" aria-hidden="true">{{ cat.emoji }}</span>
+        <span class="cat-body">
+          <strong>{{ cat.name }}</strong>
+          <span>{{ cat.blurb }}</span>
+        </span>
+        <span class="cat-count">{{ cat_posts | size }}편</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{{ content }}

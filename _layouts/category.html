@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign cat_posts = site.categories[page.category] %}
+
+<section class="wrap page-head">
+  <p class="eyebrow">카테고리</p>
+  <h1><span aria-hidden="true">{{ page.emoji }}</span> {{ page.title | escape }}</h1>
+  <p class="lead">{{ page.description }}</p>
+  <p class="count">글 {{ cat_posts | size }}편</p>
+</section>
+
+<section class="wrap section-tight">
+  {% if cat_posts and cat_posts.size > 0 %}
+  <div class="post-grid">
+    {% for post in cat_posts %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">아직 이 카테고리에 글이 없어요. 곧 올라옵니다 🌱</p>
+  {% endif %}
+
+  <p class="post-back"><a href="{{ '/categories/' | relative_url }}">← 전체 카테고리 보기</a></p>
+</section>

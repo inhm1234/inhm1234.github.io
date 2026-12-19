@@ -1,0 +1,41 @@
+title: "상상둥의 작업실"
+tagline: "만들고, 걷고, 기록하는 곳"
+description: "1인 개발자 상상둥(IHM Studio)이 〈여행자 키우기〉를 비롯한 만들 것들을 기록하는 작업실 블로그입니다. 게임·개발, IT·AI, 일상·정보 이야기를 올립니다."
+author:
+  name: "상상둥 (IHM Studio)"
+  handle: "@inhm1234"
+  url: "https://github.com/inhm1234"
+url: "https://inhm1234.github.io"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+
+permalink: /blog/:year/:month/:day/:slug/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+future: false
+show_drafts: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
