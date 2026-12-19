@@ -14,6 +14,28 @@ eyebrow: "IN DEVELOPMENT · 상상둥 (IHM STUDIO)"
   <p class="cta-small">플레이 링크: <a href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh</a></p>
 </div>
 
+<div class="shot-gallery" role="group" aria-label="〈여행자 키우기〉 실제 화면">
+  <figure>
+    <a href="{{ '/assets/img/traveler-map.png' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/assets/img/traveler-map.png' | relative_url }}" alt="서울 지도 화면 — 서울역에서 광화문, 북촌한옥마을, 홍대, 여의도 한강공원으로 가는 길" width="430" height="863">
+    </a>
+    <figcaption><strong>서울 지도</strong>갈 곳을 고르면 실제 거리만큼 걸어갑니다.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/img/traveler-notebook.png' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/assets/img/traveler-notebook.png' | relative_url }}" alt="여행 수첩 화면 — 광화문·처음, 아직 못 만난 장면은 ???로 비어 있음" width="430" height="863" loading="lazy">
+    </a>
+    <figcaption><strong>여행 수첩</strong>가져온 장면으로 동네별 빈칸을 채웁니다.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/img/traveler-room.png' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/assets/img/traveler-room.png' | relative_url }}" alt="방 탭 화면 — 맨 아래에 있는 노란 '기록 보내기' 버튼" width="430" height="863" loading="lazy">
+    </a>
+    <figcaption><strong>방</strong>3일째에 '기록 보내기'를 누르는 곳입니다.</figcaption>
+  </figure>
+</div>
+<p class="shot-gallery-note">지금은 개발 초기 시안의 실제 화면입니다. 누르면 크게 볼 수 있어요.</p>
+
 ## 한 줄 소개
 
 > 떠나지 못하는 나 대신, 나의 여행자가 서울을 여행하고 돌아와 여행을 가져다주는 게임입니다.

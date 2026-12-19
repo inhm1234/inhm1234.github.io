@@ -31,19 +31,16 @@ layout: default
         <a class="btn btn-text" href="{{ '/traveler/' | relative_url }}">게임 소개 →</a>
       </div>
     </div>
-    <div class="featured-art" aria-hidden="true">
-      <div class="map-card">
-        <span class="pin pin-1">🏯<small>광화문</small></span>
-        <span class="pin pin-2">🏮<small>북촌</small></span>
-        <span class="pin pin-3">🌅<small>여의도</small></span>
-        <span class="pin pin-4">🎸<small>홍대</small></span>
-        <svg class="map-path" viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M58 188 C 86 130, 150 148, 160 96 S 232 70, 226 38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
-          <path d="M58 188 C 120 210, 190 196, 232 152" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
-          <circle cx="58" cy="188" r="8" fill="currentColor"/>
-        </svg>
-        <span class="traveler-badge">🎒</span>
-      </div>
+    <div class="featured-art">
+      <span class="phone-shot shot-side shot-left" aria-hidden="true">
+        <img src="{{ '/assets/img/traveler-notebook.png' | relative_url }}" alt="" width="430" height="863" loading="lazy">
+      </span>
+      <a class="phone-shot shot-main" href="{{ '/traveler/' | relative_url }}" aria-label="〈여행자 키우기〉 게임 소개와 실제 화면 보기">
+        <img src="{{ '/assets/img/traveler-map.png' | relative_url }}" alt="〈여행자 키우기〉 서울 지도 화면" width="430" height="863">
+      </a>
+      <span class="phone-shot shot-side shot-right" aria-hidden="true">
+        <img src="{{ '/assets/img/traveler-room.png' | relative_url }}" alt="" width="430" height="863" loading="lazy">
+      </span>
     </div>
   </div>
 </section>
