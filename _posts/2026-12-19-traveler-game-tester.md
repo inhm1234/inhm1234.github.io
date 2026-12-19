@@ -14,7 +14,7 @@ pin: true
 
 설치 필요 없고, 모바일 브라우저에서 바로 열린다. 여기서 바로 해볼 수 있다.
 
-https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh
+[https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh](https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh)
 
 ## 어떤 게임이냐면
 
