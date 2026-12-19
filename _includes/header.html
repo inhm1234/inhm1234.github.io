@@ -14,7 +14,7 @@
 
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>홈</a>
-      <a href="{{ '/traveler/' | relative_url }}"{% if page.url contains '/traveler' %} class="active" aria-current="page"{% endif %}>🎒 여행자 키우기</a>
+      <a href="{{ '/traveler/' | relative_url }}"{% if page.url == '/traveler/' %} class="active" aria-current="page"{% endif %}>🎒 여행자 키우기</a>
       {% for cat in site.data.categories %}
         {% assign cat_url = '/category/' | append: cat.slug | append: '/' %}
         <a href="{{ cat_url | relative_url }}"{% if page.url == cat_url %} class="active" aria-current="page"{% endif %}>{{ cat.name }}</a>
