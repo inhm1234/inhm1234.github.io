@@ -9,7 +9,7 @@ permalink: /traveler/
 <div class="cta-box">
   <p class="cta-title">모바일 브라우저에서 바로 실행됩니다</p>
   <p>설치가 필요 없고, 3일 동안 <strong>하고 싶을 때만</strong> 켜 주시면 됩니다.</p>
-  <p><a class="btn btn-primary" href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">시안 플레이해 보기</a></p>
+  <p><a class="btn btn-primary" href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">▶ 시안 플레이해 보기</a></p>
   <p class="cta-small">플레이 링크: <a href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh</a></p>
 </div>
 

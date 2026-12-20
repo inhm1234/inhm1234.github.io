@@ -11,14 +11,14 @@ layout: default
 
 <section class="wrap section-tight">
   {% if cat_posts and cat_posts.size > 0 %}
-  <div class="post-list">
+  <div class="post-grid">
     {% for post in cat_posts %}
-      {% include post-row.html post=post %}
+      {% include post-card.html post=post %}
     {% endfor %}
   </div>
   {% else %}
-  <p class="empty">아직 이 카테고리에 글이 없습니다.</p>
+  <p class="empty">아직 이 카테고리에 글이 없어요. 곧 올라옵니다.</p>
   {% endif %}
 
-  <p class="post-back section-back"><a href="{{ '/categories/' | relative_url }}">← 전체 카테고리</a></p>
+  <p class="post-back"><a href="{{ '/categories/' | relative_url }}">← 전체 카테고리 보기</a></p>
 </section>
