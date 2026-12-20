@@ -1,0 +1,20 @@
+<aside class="made-strip" aria-labelledby="made-strip-title">
+  <div class="made-strip-head">
+    <div>
+      <p class="eyebrow">잠깐 쉬어가기</p>
+      <h2 id="made-strip-title">직접 만든 것들</h2>
+    </div>
+    <a class="more-link" href="{{ '/made/' | relative_url }}">모두 보기 →</a>
+  </div>
+  <div class="made-strip-grid">
+    {% for item in site.data.made %}
+    <a class="made-mini" href="{{ item.url }}" target="_blank" rel="noopener">
+      <span class="made-mini-emoji" aria-hidden="true">{{ item.emoji }}</span>
+      <span class="made-mini-body">
+        <strong>{{ item.name }} <span class="made-mini-cta">{{ item.cta }} ↗</span></strong>
+        <span>{{ item.short }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</aside>

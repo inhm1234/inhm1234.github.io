@@ -44,3 +44,14 @@ eyebrow: "둘러보기"
   </section>
   {% endunless %}
 {% endfor %}
+
+<section class="cat-section">
+  <h2><span aria-hidden="true">🎮</span> 만든 것들 <small>4개</small></h2>
+  <p class="cat-section-desc">직접 만들어 지금 굴러가는 게임과 서비스를 한눈에 보고 바로 눌러볼 수 있습니다.</p>
+  <ul class="link-list">
+    {% for item in site.data.made %}
+    <li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.emoji }} {{ item.name }}</a></li>
+    {% endfor %}
+  </ul>
+  <a class="more-link" href="{{ '/made/' | relative_url }}">만든 것들 한눈에 보기 →</a>
+</section>

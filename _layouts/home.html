@@ -3,9 +3,9 @@ layout: default
 ---
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="eyebrow">IHM Studio · 상상둥의 작업실</p>
+    <p class="eyebrow">IHM Studio · 볼 것들 · 나눌 것들 · 쉴 곳들</p>
     <h1 class="hero-title">만들고, 걷고,<br><span class="hl">기록하는 곳</span></h1>
-    <p class="hero-lead">1인 개발자 <strong>상상둥</strong>이 만들고 있는 게임과 이것저것 써 본 것들을 조용히 쌓아 가는 작업실입니다.</p>
+    <p class="hero-lead">1인 개발자 <strong>상상둥</strong>이 검색하다 찾아온 <strong>볼 것들</strong>, 바로 써먹는 <strong>나눌 것들</strong>, 직접 만든 게임과 서비스(<strong>쉴 곳들</strong>)를 차곡차곡 쌓아 가는 작업실입니다.</p>
   </div>
   <div class="hero-stamp" aria-hidden="true">
     <span class="stamp-emoji">🧭</span>
@@ -45,6 +45,10 @@ layout: default
   </div>
 </section>
 
+<section class="wrap section-tight" aria-label="잠깐 쉬어가기 — 직접 만든 것들">
+  {% include made-strip.html %}
+</section>
+
 <section class="wrap section" aria-labelledby="recent-title">
   <div class="section-head">
     <h2 id="recent-title">최근 글</h2>
@@ -79,6 +83,14 @@ layout: default
         <span class="cat-count">{{ cat_posts | size }}편</span>
       </a>
     {% endfor %}
+    <a class="cat-card cat-card-made" href="{{ '/made/' | relative_url }}">
+      <span class="cat-emoji" aria-hidden="true">🎮</span>
+      <span class="cat-body">
+        <strong>만든 것들</strong>
+        <span>〈여행자 키우기〉·〈오늘의숲〉·〈촉감런〉·〈오늘의 운세코드〉</span>
+      </span>
+      <span class="cat-count">4개</span>
+    </a>
   </div>
 </section>
 

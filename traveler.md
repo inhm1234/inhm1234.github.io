@@ -79,3 +79,4 @@ eyebrow: "IN DEVELOPMENT · 상상둥 (IHM STUDIO)"
 - 구글 플레이에 있는 **예전 버전(1.7)과는 다른**, 새로 바꾸는 중인 버전입니다.
 
 <p class="traveler-more"><a class="btn btn-ghost" href="{{ '/blog/2026/12/19/traveler-game-tester/' | relative_url }}">📝 테스터 모집 글 자세히 읽기 →</a></p>
+<p class="traveler-more"><a class="btn btn-ghost" href="{{ '/made/' | relative_url }}">🎮 만든 것들 모두 보기 →</a></p>

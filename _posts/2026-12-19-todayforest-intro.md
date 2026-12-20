@@ -2,7 +2,7 @@
 layout: post
 title: "〈오늘의숲〉 — 물 주기 대신, 오늘을 남겨 키우는 기록 정원"
 date: 2026-12-19 23:40:00 +0900
-categories: [게임·개발]
+categories: [쉴 곳들]
 tags: [오늘의숲, TodayForest, 웹앱, 1인개발]
 description: "하루의 마음 한 줄로 나무를 키우고, 혼자서도 친구 한 명과도 숲을 돌보는 기록 정원 〈오늘의숲〉. 그리고 오늘 일시정지됐던 서버를 다시 깨운 짧은 이야기."
 image: /assets/img/og-todayforest.jpg

@@ -29,6 +29,8 @@ layout: default
   </div>
 
   <footer class="wrap-narrow post-footer">
+    {% include made-strip.html %}
+
     {% if page.tags.size > 0 %}
     <div class="tags" aria-label="태그">
       {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
