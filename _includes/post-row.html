@@ -6,6 +6,7 @@
       {% for cat in row_post.categories %}
         {% assign row_cat_slug = nil %}
         {% for c in site.data.categories %}{% if c.name == cat %}{% assign row_cat_slug = c.slug %}{% endif %}{% endfor %}
+        <span class="meta-sep" aria-hidden="true">·</span>
         {% if row_cat_slug %}{% assign row_cat_url = '/category/' | append: row_cat_slug | append: '/' %}
         <a href="{{ row_cat_url | relative_url }}">{{ cat }}</a>
         {% else %}<span>{{ cat }}</span>{% endif %}

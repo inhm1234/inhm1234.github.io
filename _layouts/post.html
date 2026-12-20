@@ -11,10 +11,12 @@ layout: default
       {% for cat in page.categories %}
         {% assign post_cat_slug = nil %}
         {% for c in site.data.categories %}{% if c.name == cat %}{% assign post_cat_slug = c.slug %}{% endif %}{% endfor %}
+        <span class="meta-sep" aria-hidden="true">·</span>
         {% if post_cat_slug %}{% assign post_cat_url = '/category/' | append: post_cat_slug | append: '/' %}
         <a href="{{ post_cat_url | relative_url }}">{{ cat }}</a>
         {% else %}<span>{{ cat }}</span>{% endif %}
       {% endfor %}
+      <span class="meta-sep" aria-hidden="true">·</span>
       <span>읽는 데 약 {{ read_min }}분</span>
     </p>
     <h1 class="post-title">{{ page.title | escape }}</h1>
