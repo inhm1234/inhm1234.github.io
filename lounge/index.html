@@ -6,11 +6,9 @@ permalink: /lounge/
 ---
 <section class="wrap page-head lounge-head">
   <h1>쉼터</h1>
-  <p class="lead">잠깐 들러 한 줄 남기고 가는 곳이에요. 가입 없이 닉네임만 적으면 실시간 채팅방에서 이야기를 나누고, 자유게시판에 글과 댓글을 남길 수 있어요.</p>
-  <div class="lounge-nick">
+  <div class="lounge-nick" title="닉네임을 바꾸려면 눌러서 고쳐 주세요">
     <label for="lounge-nickname">닉네임</label>
-    <input id="lounge-nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="예: 조용한 고양이">
-    <span class="lounge-nick-hint">한 번 적으면 이 브라우저에 기억해 둘게요. 실명이나 연락처는 적지 마세요.</span>
+    <input id="lounge-nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="닉네임" spellcheck="false" enterkeyhint="done">
   </div>
 </section>
 
@@ -23,20 +21,19 @@ permalink: /lounge/
   <div class="lounge-grid">
     <section class="lounge-panel" id="panel-chat" aria-labelledby="chat-title">
       <div class="panel-head">
-        <h2 id="chat-title">실시간 채팅방</h2>
+        <h2 id="chat-title">채팅방</h2>
         <span class="chat-status"><span class="chat-dot" aria-hidden="true"></span><span id="chat-online">연결 중</span></span>
       </div>
-      <p class="panel-note">지금 이 화면을 보고 있는 사람들과 바로 이야기해요. 새 메시지는 저절로 나타납니다.</p>
 
       <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="채팅 메시지"></div>
 
       <form class="chat-form" id="chat-form" novalidate>
-        <label class="sr-only" for="chat-input">채팅 메시지</label>
-        <textarea id="chat-input" maxlength="500" rows="2" placeholder="하고 싶은 말을 적어 보세요"></textarea>
-        <div class="form-foot">
-          <span class="char-count" id="chat-count">0/500</span>
-          <button type="submit" class="btn btn-primary" id="chat-send">보내기</button>
+        <div class="chat-row">
+          <label class="sr-only" for="chat-input">채팅 메시지</label>
+          <input id="chat-input" type="text" maxlength="500" placeholder="메시지 보내기" autocomplete="off" enterkeyhint="send">
+          <button type="submit" class="btn btn-primary" id="chat-send">전송</button>
         </div>
+        <span class="char-count" id="chat-count" aria-live="off"></span>
         <p class="form-msg" id="chat-msg" role="status"></p>
       </form>
     </section>
@@ -47,7 +44,6 @@ permalink: /lounge/
           <h2 id="board-title">자유게시판</h2>
           <button type="button" class="btn btn-ghost btn-sm" id="write-open">글쓰기</button>
         </div>
-        <p class="panel-note">가볍게 묻고 나누는 곳이에요. 글과 댓글은 정할 때 적은 비밀번호로 지울 수 있습니다.</p>
         <div class="board-list" id="board-list">
           <p class="board-empty">글을 불러오는 중…</p>
         </div>
@@ -59,17 +55,10 @@ permalink: /lounge/
           <button type="button" class="btn btn-text btn-sm" id="write-close">취소</button>
         </div>
         <form class="lounge-form" id="post-form" novalidate>
-          <label for="post-title">제목</label>
-          <input id="post-title" type="text" maxlength="100" placeholder="제목을 적어 주세요">
-
-          <label for="post-content">내용</label>
-          <textarea id="post-content" maxlength="3000" rows="8" placeholder="하고 싶은 이야기를 편하게 적어 주세요"></textarea>
-          <span class="char-count right" id="post-count">0/3000</span>
-
-          <label for="post-password">삭제할 때 쓸 비밀번호</label>
-          <input id="post-password" type="password" maxlength="100" autocomplete="new-password" placeholder="4자 이상">
-          <p class="field-hint">나중에 글을 지울 때만 쓰여요. 따로 저장하지는 않습니다.</p>
-
+          <input id="post-title" class="post-title" type="text" maxlength="100" placeholder="제목" aria-label="제목" autocomplete="off">
+          <textarea id="post-content" maxlength="3000" rows="9" placeholder="하고 싶은 이야기를 편하게 적어 주세요" aria-label="내용"></textarea>
+          <span class="char-count right" id="post-count" aria-live="off"></span>
+          <input id="post-password" type="password" maxlength="100" autocomplete="new-password" placeholder="삭제용 비밀번호 (4자 이상)" aria-label="삭제용 비밀번호">
           <div class="form-actions">
             <button type="submit" class="btn btn-primary" id="post-submit">올리기</button>
           </div>
@@ -89,7 +78,7 @@ permalink: /lounge/
             <button type="button" class="btn btn-text btn-sm" id="post-delete-open">이 글 삭제</button>
             <div class="delete-confirm" id="post-delete-confirm" hidden>
               <label class="sr-only" for="post-delete-password">글 비밀번호</label>
-              <input id="post-delete-password" type="password" maxlength="100" placeholder="글 쓸 때 정한 비밀번호">
+              <input id="post-delete-password" type="password" maxlength="100" placeholder="삭제용 비밀번호">
               <button type="button" class="btn btn-ghost btn-sm" id="post-delete-submit">삭제하기</button>
               <button type="button" class="btn btn-text btn-sm" id="post-delete-cancel">닫기</button>
             </div>
@@ -100,14 +89,12 @@ permalink: /lounge/
         <section class="comments" aria-labelledby="comments-title">
           <h3 id="comments-title">댓글 <span id="comment-count">0</span></h3>
           <div class="comment-list" id="comment-list"></div>
-          <form class="lounge-form comment-form" id="comment-form" novalidate>
-            <label for="comment-content">댓글 쓰기</label>
-            <textarea id="comment-content" maxlength="1000" rows="3" placeholder="따뜻한 한 마디 남겨 주세요"></textarea>
-            <div class="comment-fields">
-              <label class="sr-only" for="comment-password">댓글 삭제 비밀번호</label>
-              <input id="comment-password" type="password" maxlength="100" autocomplete="new-password" placeholder="삭제용 비밀번호 (4자 이상)">
-              <button type="submit" class="btn btn-primary btn-sm" id="comment-submit">댓글 올리기</button>
-            </div>
+          <form class="comment-form" id="comment-form" novalidate>
+            <label class="sr-only" for="comment-content">댓글 입력</label>
+            <input id="comment-content" type="text" maxlength="1000" placeholder="댓글 남기기" autocomplete="off" enterkeyhint="send">
+            <label class="sr-only" for="comment-password">댓글 삭제 비밀번호 (4자 이상)</label>
+            <input id="comment-password" type="password" maxlength="100" autocomplete="new-password" placeholder="비번 4자+">
+            <button type="submit" class="btn btn-primary btn-sm" id="comment-submit">등록</button>
             <p class="form-msg" id="comment-msg" role="status"></p>
           </form>
         </section>

@@ -54,38 +54,114 @@
     node.classList.toggle('is-ok', !!text && !isError);
   }
 
+  /* Enter로 바로 보내되, 한글 조합 중 누른 Enter(isComposing / keyCode 229)는 무시 */
+  function bindEnterSubmit(input, form) {
+    if (!input || !form) return;
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter') return;
+      if (ev.isComposing || ev.keyCode === 229) return;
+      ev.preventDefault();
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      }
+    });
+  }
+
+  function updateCounter(input, counter, max, showFrom) {
+    if (!input || !counter) return;
+    var len = input.value.length;
+    if (len >= showFrom) {
+      counter.textContent = len + '/' + max;
+      counter.classList.add('is-visible');
+      counter.classList.toggle('is-near', len >= max - 20);
+    } else {
+      counter.textContent = '';
+      counter.classList.remove('is-visible', 'is-near');
+    }
+  }
+
+  /* ---------- nickname ---------- */
   var nickInput = $('lounge-nickname');
+  var lastNick = '';
+  var presenceChannel = null;
+
+  var NICK_WORDS = [
+    '여행자', '산책냥', '구름빵', '느린달', '창가자리', '따뜻한차', '낮잠고양이', '산들바람',
+    '하늘조각', '달빛산책', '소풍가방', '도토리', '해바라기', '반딧불', '민들레', '토닥토닥',
+    '별헤는밤', '느긋한오후', '꽃잎편지', '고양이발'
+  ];
+
+  function randomNickname() {
+    var word = NICK_WORDS[Math.floor(Math.random() * NICK_WORDS.length)];
+    var num = Math.floor(Math.random() * 90) + 10;
+    return word + num;
+  }
 
   function getNickname() {
     return nickInput ? nickInput.value.trim() : '';
   }
 
-  function requireNickname(msgNode) {
-    var nick = getNickname();
-    if (!nick) {
-      setMsg(msgNode, '먼저 위쪽에 닉네임을 적어 주세요.', true);
-      if (nickInput) nickInput.focus();
-      return '';
-    }
-    if (nick.length > 20) {
-      setMsg(msgNode, '닉네임은 20자까지 쓸 수 있어요.', true);
-      return '';
-    }
-    return nick;
+  function saveNickname(value) {
+    var v = (value || '').trim();
+    if (!v) return;
+    lastNick = v;
+    try { localStorage.setItem(NICK_KEY, v); } catch (e) {}
   }
 
-  try {
-    var savedNick = localStorage.getItem(NICK_KEY);
-    if (savedNick && nickInput && !nickInput.value) nickInput.value = savedNick;
-  } catch (e) {}
+  function syncPresenceNick() {
+    if (presenceChannel) {
+      try { presenceChannel.track({ nickname: getNickname() || '손님' }); } catch (e) {}
+    }
+  }
 
   if (nickInput) {
+    var savedNick = '';
+    try { savedNick = (localStorage.getItem(NICK_KEY) || '').trim(); } catch (e) {}
+    if (!savedNick) {
+      savedNick = randomNickname();
+      try { localStorage.setItem(NICK_KEY, savedNick); } catch (e) {}
+    }
+    nickInput.value = savedNick;
+    lastNick = savedNick;
+
+    var nickTrackTimer = null;
     nickInput.addEventListener('input', function () {
-      try { localStorage.setItem(NICK_KEY, nickInput.value.trim()); } catch (e) {}
-      if (presenceChannel) {
-        try { presenceChannel.track({ nickname: nickInput.value.trim() || '손님' }); } catch (e) {}
+      var v = nickInput.value.trim();
+      if (v) saveNickname(v);
+      refreshOwnMessages();
+      if (nickTrackTimer) clearTimeout(nickTrackTimer);
+      nickTrackTimer = setTimeout(syncPresenceNick, 250);
+    });
+    nickInput.addEventListener('blur', function () {
+      if (!nickInput.value.trim()) {
+        nickInput.value = lastNick || randomNickname();
+        saveNickname(nickInput.value);
+        refreshOwnMessages();
+        syncPresenceNick();
       }
     });
+    nickInput.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter') return;
+      if (ev.isComposing || ev.keyCode === 229) return;
+      ev.preventDefault();
+      nickInput.blur();
+    });
+  }
+
+  /* 닉네임은 비어 있지 않다. 혹시 비웠다면 마지막 닉네임이나 새 랜덤 닉네임으로 채워 준다. */
+  function requireNickname() {
+    if (!nickInput) return '';
+    var nick = getNickname();
+    if (!nick) {
+      nick = lastNick || randomNickname();
+      nickInput.value = nick;
+      saveNickname(nick);
+      refreshOwnMessages();
+      syncPresenceNick();
+    }
+    return nick.slice(0, 20);
   }
 
   /* ---------- mobile tabs ---------- */
@@ -109,8 +185,8 @@
   showTab('chat');
 
   if (!db) {
-    var chatLog = $('chat-log');
-    if (chatLog) chatLog.innerHTML = '<p class="chat-empty">지금은 연결이 잘 안 돼요. 잠시 뒤 새로고침해 주세요.</p>';
+    var chatLogEarly = $('chat-log');
+    if (chatLogEarly) chatLogEarly.innerHTML = '<p class="chat-empty">지금은 연결이 잘 안 돼요. 잠시 뒤 새로고침해 주세요.</p>';
     var boardListEarly = $('board-list');
     if (boardListEarly) boardListEarly.innerHTML = '<p class="board-empty">지금은 연결이 잘 안 돼요. 잠시 뒤 새로고침해 주세요.</p>';
     return;
@@ -126,13 +202,21 @@
   var chatOnline = $('chat-online');
   var chatSeen = {};
   var chatCooldownUntil = 0;
-  var presenceChannel = null;
+
+  function refreshOwnMessages() {
+    if (!chatLog) return;
+    var me = getNickname();
+    var items = chatLog.querySelectorAll('.chat-item');
+    items.forEach(function (el) {
+      el.classList.toggle('is-mine', !!me && el.dataset.nickname === me);
+    });
+  }
 
   function chatEmpty() {
     if (chatLog && !chatLog.querySelector('.chat-item')) {
       var p = document.createElement('p');
       p.className = 'chat-empty';
-      p.textContent = '아직 대화가 없어요. 먼저 한 마디 건네 보세요.';
+      p.textContent = '아직 대화가 없어요. 먼저 한마디 건네 보세요.';
       chatLog.appendChild(p);
     }
   }
@@ -146,13 +230,15 @@
     var nearBottom = chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 90;
 
     var item = document.createElement('div');
-    item.className = 'chat-item';
+    var nick = row.nickname || '손님';
+    item.className = 'chat-item' + (nick === getNickname() ? ' is-mine' : '');
     item.dataset.id = row.id;
+    item.dataset.nickname = nick;
 
     var head = document.createElement('div');
     head.className = 'chat-item-head';
     var who = document.createElement('strong');
-    who.textContent = row.nickname || '손님';
+    who.textContent = nick;
     var time = document.createElement('time');
     time.dateTime = row.created_at || '';
     time.textContent = fmtTime(row.created_at);
@@ -204,7 +290,7 @@
       })
       .subscribe(function (status) {
         if (status === 'SUBSCRIBED') {
-          try { presenceChannel.track({ nickname: getNickname() || '손님' }); } catch (e) {}
+          syncPresenceNick();
           if (chatOnline && chatOnline.textContent === '연결 중') {
             var state = presenceChannel.presenceState();
             var count = Object.keys(state).length;
@@ -218,15 +304,17 @@
 
   if (chatInput && chatCount) {
     chatInput.addEventListener('input', function () {
-      chatCount.textContent = chatInput.value.length + '/500';
+      updateCounter(chatInput, chatCount, 500, 400);
     });
   }
+
+  bindEnterSubmit(chatInput, chatForm);
 
   if (chatForm) {
     chatForm.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       setMsg(chatMsg, '');
-      var nick = requireNickname(chatMsg);
+      var nick = requireNickname();
       if (!nick) return;
       var text = chatInput.value.trim();
       if (!text) { setMsg(chatMsg, '보낼 메시지를 적어 주세요.', true); chatInput.focus(); return; }
@@ -250,8 +338,9 @@
       }
       chatCooldownUntil = Date.now() + 2000;
       chatInput.value = '';
-      if (chatCount) chatCount.textContent = '0/500';
+      if (chatCount) updateCounter(chatInput, chatCount, 500, 400);
       if (res.data) addChatMessage(res.data, true);
+      chatInput.focus();
     });
   }
 
@@ -305,26 +394,31 @@
     btn.className = 'board-item';
     btn.setAttribute('data-id', post.id);
 
+    var main = document.createElement('span');
+    main.className = 'board-item-main';
     var title = document.createElement('strong');
     title.className = 'board-item-title';
     title.textContent = post.title;
+    main.appendChild(title);
+    if (count > 0) {
+      var badge = document.createElement('span');
+      badge.className = 'board-item-badge';
+      badge.textContent = '댓글 ' + count;
+      main.appendChild(badge);
+    }
 
     var meta = document.createElement('span');
     meta.className = 'board-item-meta';
     var nick = document.createElement('span');
+    nick.className = 'board-item-nick';
     nick.textContent = post.nickname;
-    var date = document.createElement('span');
+    var date = document.createElement('time');
+    date.dateTime = post.created_at || '';
     date.textContent = fmtDate(post.created_at);
     meta.appendChild(nick);
     meta.appendChild(date);
-    if (count > 0) {
-      var cc = document.createElement('span');
-      cc.className = 'board-item-comments';
-      cc.textContent = '댓글 ' + count;
-      meta.appendChild(cc);
-    }
 
-    btn.appendChild(title);
+    btn.appendChild(main);
     btn.appendChild(meta);
     btn.addEventListener('click', function () { openPost(post.id); });
     return btn;
@@ -344,7 +438,7 @@
     }
     var posts = postsRes.data || [];
     if (!posts.length) {
-      boardList.innerHTML = '<p class="board-empty">아직 올라온 글이 없어요. 첫 글을 남겨 보세요.</p>';
+      boardList.innerHTML = '<p class="board-empty">아직 글이 없어요. 첫 글을 남겨 보세요.</p>';
       return;
     }
     var counts = {};
@@ -371,7 +465,7 @@
   }
   if (postContent && postCount) {
     postContent.addEventListener('input', function () {
-      postCount.textContent = postContent.value.length + '/3000';
+      updateCounter(postContent, postCount, 3000, 2500);
     });
   }
 
@@ -379,7 +473,7 @@
     postForm.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       setMsg(postMsg, '');
-      var nick = requireNickname(postMsg);
+      var nick = requireNickname();
       if (!nick) return;
       var title = postTitle.value.trim();
       var content = postContent.value.trim();
@@ -410,7 +504,7 @@
       postTitle.value = '';
       postContent.value = '';
       postPassword.value = '';
-      if (postCount) postCount.textContent = '0/3000';
+      if (postCount) updateCounter(postContent, postCount, 3000, 2500);
       view('list');
       await loadPosts();
     });
@@ -423,7 +517,7 @@
     if (!rows.length) {
       var p = document.createElement('p');
       p.className = 'comment-empty';
-      p.textContent = '아직 댓글이 없어요. 첫 댓글을 남겨 보세요.';
+      p.textContent = '아직 댓글이 없어요.';
       commentList.appendChild(p);
       return;
     }
@@ -587,12 +681,14 @@
     });
   }
 
+  bindEnterSubmit(commentContent, commentForm);
+
   if (commentForm) {
     commentForm.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       setMsg(commentMsg, '');
       if (!currentPostId) return;
-      var nick = requireNickname(commentMsg);
+      var nick = requireNickname();
       if (!nick) return;
       var text = commentContent.value.trim();
       var pw = commentPassword.value;
