@@ -10,6 +10,9 @@ layout: default
 </section>
 
 <section class="wrap section-tight">
+  {% if content and content != '' %}
+  <div class="cat-intro">{{ content }}</div>
+  {% endif %}
   {% if cat_posts and cat_posts.size > 0 %}
   <div class="post-grid">
     {% for post in cat_posts %}

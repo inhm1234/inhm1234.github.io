@@ -16,6 +16,7 @@
         {% assign cat_url = '/category/' | append: cat.slug | append: '/' %}
         <a href="{{ cat_url | relative_url }}"{% if page.url == cat_url %} class="active" aria-current="page"{% endif %}>{{ cat.name }}</a>
       {% endfor %}
+      <a href="{{ '/lounge/' | relative_url }}"{% if page.url == '/lounge/' %} class="active" aria-current="page"{% endif %}>쉼터</a>
       <a href="{{ '/made/' | relative_url }}"{% if page.url == '/made/' %} class="active" aria-current="page"{% endif %}>만든 것들</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active" aria-current="page"{% endif %}>소개</a>
       <button class="theme-toggle" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
