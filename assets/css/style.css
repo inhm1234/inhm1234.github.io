@@ -1457,3 +1457,6 @@ a.post-nav-item:hover { border-color: var(--accent); transform: translateY(-2px)
 }
 .lounge-promo-body span { font-size: 0.86rem; line-height: 1.6; color: var(--ink-soft); }
 .cat-intro { margin-top: 8px; }
+
+/* 쉼터: hidden 속성이 flex 등 레이아웃 규칙보다 우선하도록 */
+[hidden] { display: none !important; }
