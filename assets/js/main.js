@@ -1,12 +1,11 @@
 (function () {
   var root = document.documentElement;
   var themeBtn = document.querySelector('.theme-toggle');
-  var icon = themeBtn ? themeBtn.querySelector('.theme-icon') : null;
 
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
-    if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
     if (themeBtn) {
+      themeBtn.textContent = t === 'dark' ? '라이트 모드' : '다크 모드';
       themeBtn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
       themeBtn.setAttribute('title', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
     }

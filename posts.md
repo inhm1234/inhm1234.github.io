@@ -3,11 +3,10 @@ layout: page
 title: "전체 글"
 description: "작업실에 올라온 모든 글을 시간순으로 모았습니다."
 permalink: /posts/
-eyebrow: "아카이브"
 ---
 {%- assign current_year = "" -%}
 {%- if site.posts.size == 0 -%}
-<p class="empty">아직 글이 없어요. 곧 올라옵니다 🌱</p>
+<p class="empty">아직 글이 없습니다.</p>
 {%- else -%}
 {%- for post in site.posts -%}
 {%- assign post_year = post.date | date: '%Y' -%}
@@ -21,7 +20,7 @@ eyebrow: "아카이브"
 <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
 <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
 {%- for cat in post.categories %}
-<span class="pill pill-soft">{{ cat }}</span>
+<span class="cat-name">{{ cat }}</span>
 {%- endfor %}
 </li>
 {%- if forloop.last %}

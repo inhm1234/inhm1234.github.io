@@ -7,9 +7,9 @@ tags: [오늘의숲, TodayForest, 웹앱, 1인개발]
 description: "하루의 마음 한 줄로 나무를 키우고, 혼자서도 친구 한 명과도 숲을 돌보는 기록 정원 〈오늘의숲〉. 그리고 오늘 일시정지됐던 서버를 다시 깨운 짧은 이야기."
 image: /assets/img/og-todayforest.jpg
 ---
-1인 개발자 상상둥이다. 〈여행자 키우기〉랑은 또 다른 결로, 예전에 만들어 지금도 굴러가는 웹앱 **〈오늘의숲〉**을 소개해 본다.
+**〈여행자 키우기〉**랑은 또 다른 결로, 예전에 만들어 지금도 굴러가는 웹앱 **〈오늘의숲〉**이 있다. 하루 한 줄 남기고 나무 한 그루 키우는 곳이다.
 
-**[▶ 오늘의숲 — todayforest.pages.dev](https://todayforest.pages.dev/)**
+**[오늘의숲 — todayforest.pages.dev](https://todayforest.pages.dev/)**
 
 <figure class="shot wide"><img src="/assets/img/todayforest-home.png" alt="오늘의숲 첫 화면" width="1260" height="760"><figcaption>오늘의숲 첫 화면. '물 주기 대신, 오늘을 남겨 키우는 나무'.</figcaption></figure>
 
@@ -44,5 +44,3 @@ image: /assets/img/og-todayforest.jpg
 오늘 서버가 다시 살아난 것까지 확인했다. 한 줄 남기고 나무 한 그루 키워보고 싶으면 한번 들어와 보셔도 된다.
 
 <figure class="shot wide"><img src="/assets/img/todayforest-welcome.jpg" alt="첫 방문 손님맞이 장면" width="1200" height="591" loading="lazy"><figcaption>첫 방문 장면. 빛이 공터에 닿으면 '내 나무 심기'가 열린다.</figcaption></figure>
-
-<p class="post-sign">— 상상둥 (IHM Studio)</p>

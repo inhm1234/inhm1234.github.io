@@ -6,20 +6,17 @@ layout: default
 
 <article class="post">
   <header class="post-header wrap-narrow">
-    <div class="post-meta">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
       {% for cat in page.categories %}
         {% assign post_cat_slug = nil %}
         {% for c in site.data.categories %}{% if c.name == cat %}{% assign post_cat_slug = c.slug %}{% endif %}{% endfor %}
-        {% if post_cat_slug %}
-          {% assign post_cat_url = '/category/' | append: post_cat_slug | append: '/' %}
-          <a class="pill" href="{{ post_cat_url | relative_url }}">{{ cat }}</a>
-        {% else %}
-          <span class="pill pill-soft">{{ cat }}</span>
-        {% endif %}
+        {% if post_cat_slug %}{% assign post_cat_url = '/category/' | append: post_cat_slug | append: '/' %}
+        <a href="{{ post_cat_url | relative_url }}">{{ cat }}</a>
+        {% else %}<span>{{ cat }}</span>{% endif %}
       {% endfor %}
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
-      <span class="read-time">읽는 데 약 {{ read_min }}분</span>
-    </div>
+      <span>읽는 데 약 {{ read_min }}분</span>
+    </p>
     <h1 class="post-title">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="post-lead">{{ page.description }}</p>{% endif %}
   </header>
@@ -29,18 +26,16 @@ layout: default
   </div>
 
   <footer class="wrap-narrow post-footer">
-    {% include made-strip.html %}
-
     {% if page.tags.size > 0 %}
-    <div class="tags" aria-label="태그">
-      {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
-    </div>
+    <p class="post-tags">{% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}</p>
     {% endif %}
+
+    {% include made-strip.html %}
 
     <nav class="post-nav" aria-label="이전·다음 글">
       {% if page.previous %}
         <a class="post-nav-item prev" href="{{ page.previous.url | relative_url }}">
-          <span>← 이전 글</span>
+          <span>이전 글</span>
           <strong>{{ page.previous.title | escape }}</strong>
         </a>
       {% else %}
@@ -48,7 +43,7 @@ layout: default
       {% endif %}
       {% if page.next %}
         <a class="post-nav-item next" href="{{ page.next.url | relative_url }}">
-          <span>다음 글 →</span>
+          <span>다음 글</span>
           <strong>{{ page.next.title | escape }}</strong>
         </a>
       {% endif %}

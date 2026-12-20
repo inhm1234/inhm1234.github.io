@@ -1,0 +1,23 @@
+{% assign row_post = include.post %}
+<article class="post-row">
+  <div class="post-row-text">
+    <p class="post-row-meta">
+      <time datetime="{{ row_post.date | date_to_xmlschema }}">{{ row_post.date | date: '%Y.%m.%d' }}</time>
+      {% for cat in row_post.categories %}
+        {% assign row_cat_slug = nil %}
+        {% for c in site.data.categories %}{% if c.name == cat %}{% assign row_cat_slug = c.slug %}{% endif %}{% endfor %}
+        {% if row_cat_slug %}{% assign row_cat_url = '/category/' | append: row_cat_slug | append: '/' %}
+        <a href="{{ row_cat_url | relative_url }}">{{ cat }}</a>
+        {% else %}<span>{{ cat }}</span>{% endif %}
+      {% endfor %}
+    </p>
+    <h3 class="post-row-title"><a href="{{ row_post.url | relative_url }}">{{ row_post.title | escape }}</a></h3>
+    {% assign row_desc = row_post.description | default: row_post.excerpt | strip_html | strip_newlines | normalize_whitespace %}
+    {% if row_desc and row_desc != "" %}<p class="post-row-desc">{{ row_desc }}</p>{% endif %}
+  </div>
+  {% if row_post.image %}
+  <a class="post-row-thumb" href="{{ row_post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ row_post.image | relative_url }}" alt="" width="168" height="105" loading="lazy">
+  </a>
+  {% endif %}
+</article>

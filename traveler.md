@@ -3,14 +3,13 @@ layout: page
 title: "〈여행자 키우기〉"
 description: "떠나지 못하는 나 대신, 나의 여행자가 서울을 여행하고 돌아와 여행을 가져다주는 방치형 게임. 지금 개발 초기 시안의 테스터를 찾고 있습니다."
 permalink: /traveler/
-eyebrow: "IN DEVELOPMENT · 상상둥 (IHM STUDIO)"
 ---
-<p class="traveler-note">🌱 <strong>지금은 개발 초기 시안 상태입니다.</strong> 3일 동안 실제로 해 보실 테스터 2~5명을 찾고 있어요.</p>
+<p class="traveler-note"><strong>지금은 개발 초기 시안 상태입니다.</strong> 3일 동안 실제로 해 보실 테스터 2~5명을 찾고 있어요.</p>
 
 <div class="cta-box">
-  <p class="cta-title">🎒 모바일 브라우저에서 바로 실행됩니다</p>
+  <p class="cta-title">모바일 브라우저에서 바로 실행됩니다</p>
   <p>설치가 필요 없고, 3일 동안 <strong>하고 싶을 때만</strong> 켜 주시면 됩니다.</p>
-  <p><a class="btn btn-primary" href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">▶ 시안 플레이해 보기</a></p>
+  <p><a class="btn btn-primary" href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">시안 플레이해 보기</a></p>
   <p class="cta-small">플레이 링크: <a href="https://claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh" target="_blank" rel="noopener">claude.ai/artifact/CsZDfX7GVvHdqcKogcCPoh</a></p>
 </div>
 
@@ -51,10 +50,10 @@ eyebrow: "IN DEVELOPMENT · 상상둥 (IHM STUDIO)"
 
 ## 서울 4곳
 
-- 🏯 **광화문** (약 26분 거리)
-- 🏮 **북촌한옥마을**
-- 🌅 **여의도 한강공원**
-- 🎸 **홍대**
+- **광화문** (약 26분 거리)
+- **북촌한옥마을**
+- **여의도 한강공원**
+- **홍대**
 
 ## 이런 분께 맞아요
 
@@ -78,5 +77,5 @@ eyebrow: "IN DEVELOPMENT · 상상둥 (IHM STUDIO)"
 - 아이템이 **장소당 5~7개뿐**이라 며칠이면 다 모을 수 있습니다.
 - 구글 플레이에 있는 **예전 버전(1.7)과는 다른**, 새로 바꾸는 중인 버전입니다.
 
-<p class="traveler-more"><a class="btn btn-ghost" href="{{ '/blog/2026/12/19/traveler-game-tester/' | relative_url }}">📝 테스터 모집 글 자세히 읽기 →</a></p>
-<p class="traveler-more"><a class="btn btn-ghost" href="{{ '/made/' | relative_url }}">🎮 만든 것들 모두 보기 →</a></p>
+<p class="traveler-more"><a class="btn btn-ghost" href="{{ '/blog/2026/12/19/traveler-game-tester/' | relative_url }}">테스터 모집 글 자세히 읽기 →</a></p>
+<p class="traveler-more"><a class="btn btn-ghost" href="{{ '/made/' | relative_url }}">만든 것들 모두 보기 →</a></p>
