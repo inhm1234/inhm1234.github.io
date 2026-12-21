@@ -1,128 +1,39 @@
 (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://xdcsppaptcmgpvnzgoab.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_oMrSqUFX9UM1n4Ks-AhYKw_OvcZOfPs';
-  var NICK_KEY = 'lounge_nickname';
+  var L = window.LoungeCore;
+  if (!L) return;
 
   var $ = function (id) { return document.getElementById(id); };
 
-  var db = null;
-  if (window.supabase && typeof window.supabase.createClient === 'function') {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  }
-
-  /* ---------- helpers ---------- */
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-  function fmtTime(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return '';
-    var h = d.getHours();
-    var ap = h < 12 ? '오전' : '오후';
-    var hh = h % 12; if (hh === 0) hh = 12;
-    return ap + ' ' + hh + ':' + pad(d.getMinutes());
-  }
-
-  function fmtDateTime(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return '';
-    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + fmtTime(iso);
-  }
-
-  function fmtDate(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return '';
-    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
-  }
-
-  function errText(error) {
-    var msg = error && error.message ? String(error.message) : '';
-    if (!msg || /Failed to fetch|NetworkError|Load failed|fetch failed/i.test(msg)) {
-      return '연결이 잠시 끊겼어요. 인터넷을 확인하고 다시 해 보세요.';
-    }
-    if (/blog_create_post|blog_delete_post|blog_create_comment|blog_delete_comment/.test(msg) && /function/i.test(msg)) {
-      return '지금은 글을 저장할 수 없어요. 잠시 뒤 다시 해 보세요.';
-    }
-    return msg;
-  }
-
-  function setMsg(node, text, isError) {
-    if (!node) return;
-    node.textContent = text || '';
-    node.classList.toggle('is-error', !!isError);
-    node.classList.toggle('is-ok', !!text && !isError);
-  }
-
-  /* Enter로 바로 보내되, 한글 조합 중 누른 Enter(isComposing / keyCode 229)는 무시 */
-  function bindEnterSubmit(input, form) {
-    if (!input || !form) return;
-    input.addEventListener('keydown', function (ev) {
-      if (ev.key !== 'Enter') return;
-      if (ev.isComposing || ev.keyCode === 229) return;
-      ev.preventDefault();
-      if (typeof form.requestSubmit === 'function') {
-        form.requestSubmit();
-      } else {
-        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-      }
-    });
-  }
-
-  function updateCounter(input, counter, max, showFrom) {
-    if (!input || !counter) return;
-    var len = input.value.length;
-    if (len >= showFrom) {
-      counter.textContent = len + '/' + max;
-      counter.classList.add('is-visible');
-      counter.classList.toggle('is-near', len >= max - 20);
-    } else {
-      counter.textContent = '';
-      counter.classList.remove('is-visible', 'is-near');
-    }
-  }
+  var db = L.createDb();
 
   /* ---------- nickname ---------- */
   var nickInput = $('lounge-nickname');
   var lastNick = '';
-  var presenceChannel = null;
-
-  var NICK_WORDS = [
-    '여행자', '산책냥', '구름빵', '느린달', '창가자리', '따뜻한차', '낮잠고양이', '산들바람',
-    '하늘조각', '달빛산책', '소풍가방', '도토리', '해바라기', '반딧불', '민들레', '토닥토닥',
-    '별헤는밤', '느긋한오후', '꽃잎편지', '고양이발'
-  ];
-
-  function randomNickname() {
-    var word = NICK_WORDS[Math.floor(Math.random() * NICK_WORDS.length)];
-    var num = Math.floor(Math.random() * 90) + 10;
-    return word + num;
-  }
+  var room = null;
 
   function getNickname() {
-    return nickInput ? nickInput.value.trim() : '';
+    return nickInput ? nickInput.value.trim() : L.readNickname();
   }
 
   function saveNickname(value) {
     var v = (value || '').trim();
     if (!v) return;
     lastNick = v;
-    try { localStorage.setItem(NICK_KEY, v); } catch (e) {}
+    L.writeNickname(v);
   }
 
   function syncPresenceNick() {
-    if (presenceChannel) {
-      try { presenceChannel.track({ nickname: getNickname() || '손님' }); } catch (e) {}
-    }
+    if (room) room.syncPresenceNick();
+  }
+
+  function refreshOwnMessages() {
+    if (room) room.refreshOwnMessages();
   }
 
   if (nickInput) {
-    var savedNick = '';
-    try { savedNick = (localStorage.getItem(NICK_KEY) || '').trim(); } catch (e) {}
-    if (!savedNick) {
-      savedNick = randomNickname();
-      try { localStorage.setItem(NICK_KEY, savedNick); } catch (e) {}
-    }
+    var savedNick = L.ensureNickname();
     nickInput.value = savedNick;
     lastNick = savedNick;
 
@@ -136,7 +47,7 @@
     });
     nickInput.addEventListener('blur', function () {
       if (!nickInput.value.trim()) {
-        nickInput.value = lastNick || randomNickname();
+        nickInput.value = lastNick || L.randomNickname();
         saveNickname(nickInput.value);
         refreshOwnMessages();
         syncPresenceNick();
@@ -152,10 +63,10 @@
 
   /* 닉네임은 비어 있지 않다. 혹시 비웠다면 마지막 닉네임이나 새 랜덤 닉네임으로 채워 준다. */
   function requireNickname() {
-    if (!nickInput) return '';
+    if (!nickInput) return L.ensureNickname().slice(0, 20);
     var nick = getNickname();
     if (!nick) {
-      nick = lastNick || randomNickname();
+      nick = lastNick || L.randomNickname();
       nickInput.value = nick;
       saveNickname(nick);
       refreshOwnMessages();
@@ -192,157 +103,22 @@
     return;
   }
 
-  /* ---------- chat ---------- */
-  var chatLog = $('chat-log');
-  var chatForm = $('chat-form');
-  var chatInput = $('chat-input');
-  var chatCount = $('chat-count');
-  var chatMsg = $('chat-msg');
-  var chatSend = $('chat-send');
-  var chatOnline = $('chat-online');
-  var chatSeen = {};
-  var chatCooldownUntil = 0;
-
-  function refreshOwnMessages() {
-    if (!chatLog) return;
-    var me = getNickname();
-    var items = chatLog.querySelectorAll('.chat-item');
-    items.forEach(function (el) {
-      el.classList.toggle('is-mine', !!me && el.dataset.nickname === me);
-    });
-  }
-
-  function chatEmpty() {
-    if (chatLog && !chatLog.querySelector('.chat-item')) {
-      var p = document.createElement('p');
-      p.className = 'chat-empty';
-      p.textContent = '아직 대화가 없어요. 먼저 한마디 건네 보세요.';
-      chatLog.appendChild(p);
-    }
-  }
-
-  function addChatMessage(row, isNew) {
-    if (!chatLog || !row || !row.id || chatSeen[row.id]) return;
-    chatSeen[row.id] = true;
-    var empty = chatLog.querySelector('.chat-empty');
-    if (empty) empty.remove();
-
-    var nearBottom = chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 90;
-
-    var item = document.createElement('div');
-    var nick = row.nickname || '손님';
-    item.className = 'chat-item' + (nick === getNickname() ? ' is-mine' : '');
-    item.dataset.id = row.id;
-    item.dataset.nickname = nick;
-
-    var head = document.createElement('div');
-    head.className = 'chat-item-head';
-    var who = document.createElement('strong');
-    who.textContent = nick;
-    var time = document.createElement('time');
-    time.dateTime = row.created_at || '';
-    time.textContent = fmtTime(row.created_at);
-    head.appendChild(who);
-    head.appendChild(time);
-
-    var body = document.createElement('p');
-    body.textContent = row.message || '';
-
-    item.appendChild(head);
-    item.appendChild(body);
-    chatLog.appendChild(item);
-
-    if (isNew || nearBottom) chatLog.scrollTop = chatLog.scrollHeight;
-  }
-
-  async function loadChat() {
-    var res = await db
-      .from('blog_chat_messages')
-      .select('id,nickname,message,created_at')
-      .order('created_at', { ascending: false })
-      .limit(80);
-    if (res.error) {
-      if (chatLog) chatLog.innerHTML = '<p class="chat-empty">' + errText(res.error) + '</p>';
-      return;
-    }
-    var rows = (res.data || []).slice().reverse();
-    if (chatLog) chatLog.innerHTML = '';
-    chatSeen = {};
-    rows.forEach(function (r) { addChatMessage(r, false); });
-    chatEmpty();
-    if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
-  }
-
-  function subscribeChat() {
-    var presenceKey = 'tab-' + Math.random().toString(36).slice(2, 10);
-    presenceChannel = db.channel('lounge-chat', {
-      config: { presence: { key: presenceKey } }
-    });
-
-    presenceChannel
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'blog_chat_messages' }, function (payload) {
-        if (payload && payload.new) addChatMessage(payload.new, true);
-      })
-      .on('presence', { event: 'sync' }, function () {
-        var state = presenceChannel.presenceState();
-        var count = Object.keys(state).length;
-        if (chatOnline) chatOnline.textContent = count > 0 ? '지금 ' + count + '명 접속 중' : '연결 중';
-      })
-      .subscribe(function (status) {
-        if (status === 'SUBSCRIBED') {
-          syncPresenceNick();
-          if (chatOnline && chatOnline.textContent === '연결 중') {
-            var state = presenceChannel.presenceState();
-            var count = Object.keys(state).length;
-            chatOnline.textContent = count > 0 ? '지금 ' + count + '명 접속 중' : '연결됨';
-          }
-        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          if (chatOnline) chatOnline.textContent = '다시 연결하는 중';
-        }
-      });
-  }
-
-  if (chatInput && chatCount) {
-    chatInput.addEventListener('input', function () {
-      updateCounter(chatInput, chatCount, 500, 400);
-    });
-  }
-
-  bindEnterSubmit(chatInput, chatForm);
-
-  if (chatForm) {
-    chatForm.addEventListener('submit', async function (ev) {
-      ev.preventDefault();
-      setMsg(chatMsg, '');
-      var nick = requireNickname();
-      if (!nick) return;
-      var text = chatInput.value.trim();
-      if (!text) { setMsg(chatMsg, '보낼 메시지를 적어 주세요.', true); chatInput.focus(); return; }
-      if (text.length > 500) { setMsg(chatMsg, '메시지는 500자까지 쓸 수 있어요.', true); return; }
-      var now = Date.now();
-      if (now < chatCooldownUntil) {
-        var wait = Math.ceil((chatCooldownUntil - now) / 1000);
-        setMsg(chatMsg, '너무 빨라요. ' + wait + '초 뒤에 다시 보내 주세요.', true);
-        return;
-      }
-      chatSend.disabled = true;
-      var res = await db
-        .from('blog_chat_messages')
-        .insert({ nickname: nick, message: text })
-        .select('id,nickname,message,created_at')
-        .single();
-      chatSend.disabled = false;
-      if (res.error) {
-        setMsg(chatMsg, errText(res.error), true);
-        return;
-      }
-      chatCooldownUntil = Date.now() + 2000;
-      chatInput.value = '';
-      if (chatCount) updateCounter(chatInput, chatCount, 500, 400);
-      if (res.data) addChatMessage(res.data, true);
-      chatInput.focus();
-    });
-  }
+  /* ---------- chat (공용 모듈 LoungeCore.createChatRoom 사용) ---------- */
+  room = L.createChatRoom({
+    db: db,
+    elements: {
+      log: $('chat-log'),
+      form: $('chat-form'),
+      input: $('chat-input'),
+      send: $('chat-send'),
+      count: $('chat-count'),
+      msg: $('chat-msg'),
+      online: $('chat-online')
+    },
+    getNickname: getNickname,
+    ensureNickname: requireNickname,
+    formatOnline: L.formatLoungeOnline
+  });
 
   /* ---------- board ---------- */
   var boardListView = $('board-list-view');
@@ -414,7 +190,7 @@
     nick.textContent = post.nickname;
     var date = document.createElement('time');
     date.dateTime = post.created_at || '';
-    date.textContent = fmtDate(post.created_at);
+    date.textContent = L.fmtDate(post.created_at);
     meta.appendChild(nick);
     meta.appendChild(date);
 
@@ -433,7 +209,7 @@
       .order('created_at', { ascending: false })
       .limit(100);
     if (postsRes.error) {
-      boardList.innerHTML = '<p class="board-empty">' + errText(postsRes.error) + '</p>';
+      boardList.innerHTML = '<p class="board-empty">' + L.errText(postsRes.error) + '</p>';
       return;
     }
     var posts = postsRes.data || [];
@@ -452,40 +228,40 @@
 
   if (writeOpen) {
     writeOpen.addEventListener('click', function () {
-      setMsg(postMsg, '');
+      L.setMsg(postMsg, '');
       view('write');
       if (postTitle) postTitle.focus();
     });
   }
   if (writeClose) {
     writeClose.addEventListener('click', function () {
-      setMsg(postMsg, '');
+      L.setMsg(postMsg, '');
       view('list');
     });
   }
   if (postContent && postCount) {
     postContent.addEventListener('input', function () {
-      updateCounter(postContent, postCount, 3000, 2500);
+      L.updateCounter(postContent, postCount, 3000, 2500);
     });
   }
 
   if (postForm) {
     postForm.addEventListener('submit', async function (ev) {
       ev.preventDefault();
-      setMsg(postMsg, '');
+      L.setMsg(postMsg, '');
       var nick = requireNickname();
       if (!nick) return;
       var title = postTitle.value.trim();
       var content = postContent.value.trim();
       var pw = postPassword.value;
-      if (!title) { setMsg(postMsg, '제목을 적어 주세요.', true); postTitle.focus(); return; }
-      if (title.length > 100) { setMsg(postMsg, '제목은 100자까지 쓸 수 있어요.', true); return; }
-      if (!content) { setMsg(postMsg, '내용을 적어 주세요.', true); postContent.focus(); return; }
-      if (content.length > 3000) { setMsg(postMsg, '내용은 3000자까지 쓸 수 있어요.', true); return; }
-      if (pw.length < 4) { setMsg(postMsg, '삭제용 비밀번호는 4자 이상으로 정해 주세요.', true); postPassword.focus(); return; }
+      if (!title) { L.setMsg(postMsg, '제목을 적어 주세요.', true); postTitle.focus(); return; }
+      if (title.length > 100) { L.setMsg(postMsg, '제목은 100자까지 쓸 수 있어요.', true); return; }
+      if (!content) { L.setMsg(postMsg, '내용을 적어 주세요.', true); postContent.focus(); return; }
+      if (content.length > 3000) { L.setMsg(postMsg, '내용은 3000자까지 쓸 수 있어요.', true); return; }
+      if (pw.length < 4) { L.setMsg(postMsg, '삭제용 비밀번호는 4자 이상으로 정해 주세요.', true); postPassword.focus(); return; }
       var now = Date.now();
       if (now < postCooldownUntil) {
-        setMsg(postMsg, '잠깐만요, 조금 뒤에 다시 올려 주세요.', true);
+        L.setMsg(postMsg, '잠깐만요, 조금 뒤에 다시 올려 주세요.', true);
         return;
       }
       postSubmit.disabled = true;
@@ -497,14 +273,14 @@
       });
       postSubmit.disabled = false;
       if (res.error) {
-        setMsg(postMsg, errText(res.error), true);
+        L.setMsg(postMsg, L.errText(res.error), true);
         return;
       }
       postCooldownUntil = Date.now() + 5000;
       postTitle.value = '';
       postContent.value = '';
       postPassword.value = '';
-      if (postCount) updateCounter(postContent, postCount, 3000, 2500);
+      if (postCount) L.updateCounter(postContent, postCount, 3000, 2500);
       view('list');
       await loadPosts();
     });
@@ -531,7 +307,7 @@
       who.textContent = c.nickname;
       var time = document.createElement('time');
       time.dateTime = c.created_at;
-      time.textContent = fmtDateTime(c.created_at);
+      time.textContent = L.fmtDateTime(c.created_at);
       var delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'comment-del';
@@ -572,16 +348,16 @@
         box.hidden = !box.hidden;
         if (!box.hidden) pwInput.focus();
       });
-      cancelBtn.addEventListener('click', function () { box.hidden = true; setMsg(cMsg, ''); });
+      cancelBtn.addEventListener('click', function () { box.hidden = true; L.setMsg(cMsg, ''); });
       okBtn.addEventListener('click', async function () {
-        setMsg(cMsg, '');
+        L.setMsg(cMsg, '');
         var pw = pwInput.value;
-        if (!pw) { setMsg(cMsg, '비밀번호를 적어 주세요.', true); return; }
+        if (!pw) { L.setMsg(cMsg, '비밀번호를 적어 주세요.', true); return; }
         okBtn.disabled = true;
         var res = await db.rpc('blog_delete_comment', { p_id: c.id, p_password: pw });
         okBtn.disabled = false;
-        if (res.error) { setMsg(cMsg, errText(res.error), true); return; }
-        if (!res.data) { setMsg(cMsg, '비밀번호가 맞지 않아요.', true); return; }
+        if (res.error) { L.setMsg(cMsg, L.errText(res.error), true); return; }
+        if (!res.data) { L.setMsg(cMsg, '비밀번호가 맞지 않아요.', true); return; }
         await refreshComments();
       });
 
@@ -601,7 +377,7 @@
       .order('created_at', { ascending: true })
       .limit(500);
     if (res.error) {
-      if (commentList) commentList.innerHTML = '<p class="comment-empty">' + errText(res.error) + '</p>';
+      if (commentList) commentList.innerHTML = '<p class="comment-empty">' + L.errText(res.error) + '</p>';
       return;
     }
     renderComments(res.data || []);
@@ -610,7 +386,7 @@
   async function openPost(id) {
     currentPostId = id;
     view('detail');
-    setMsg(postDeleteMsg, '');
+    L.setMsg(postDeleteMsg, '');
     if (postDeleteConfirm) postDeleteConfirm.hidden = true;
     if (postDeletePassword) postDeletePassword.value = '';
     if (detailTitle) detailTitle.textContent = '불러오는 중…';
@@ -618,7 +394,7 @@
     if (detailContent) detailContent.textContent = '';
     if (commentList) commentList.innerHTML = '';
     if (commentCount) commentCount.textContent = '0';
-    setMsg(commentMsg, '');
+    L.setMsg(commentMsg, '');
 
     var res = await db
       .from('blog_posts')
@@ -627,7 +403,7 @@
       .maybeSingle();
     if (res.error) {
       if (detailTitle) detailTitle.textContent = '글을 불러오지 못했어요';
-      if (detailContent) detailContent.textContent = errText(res.error);
+      if (detailContent) detailContent.textContent = L.errText(res.error);
       return;
     }
     if (!res.data) {
@@ -636,7 +412,7 @@
       return;
     }
     if (detailTitle) detailTitle.textContent = res.data.title;
-    if (detailMeta) detailMeta.textContent = res.data.nickname + ' · ' + fmtDateTime(res.data.created_at);
+    if (detailMeta) detailMeta.textContent = res.data.nickname + ' · ' + L.fmtDateTime(res.data.created_at);
     if (detailContent) detailContent.textContent = res.data.content;
     await refreshComments();
     if (boardDetailView && boardDetailView.scrollIntoView) {
@@ -661,43 +437,43 @@
   if (postDeleteCancel) {
     postDeleteCancel.addEventListener('click', function () {
       if (postDeleteConfirm) postDeleteConfirm.hidden = true;
-      setMsg(postDeleteMsg, '');
+      L.setMsg(postDeleteMsg, '');
     });
   }
   if (postDeleteSubmit) {
     postDeleteSubmit.addEventListener('click', async function () {
-      setMsg(postDeleteMsg, '');
+      L.setMsg(postDeleteMsg, '');
       if (!currentPostId) return;
       var pw = postDeletePassword ? postDeletePassword.value : '';
-      if (!pw) { setMsg(postDeleteMsg, '비밀번호를 적어 주세요.', true); return; }
+      if (!pw) { L.setMsg(postDeleteMsg, '비밀번호를 적어 주세요.', true); return; }
       postDeleteSubmit.disabled = true;
       var res = await db.rpc('blog_delete_post', { p_id: currentPostId, p_password: pw });
       postDeleteSubmit.disabled = false;
-      if (res.error) { setMsg(postDeleteMsg, errText(res.error), true); return; }
-      if (!res.data) { setMsg(postDeleteMsg, '비밀번호가 맞지 않아요.', true); return; }
+      if (res.error) { L.setMsg(postDeleteMsg, L.errText(res.error), true); return; }
+      if (!res.data) { L.setMsg(postDeleteMsg, '비밀번호가 맞지 않아요.', true); return; }
       currentPostId = null;
       view('list');
       await loadPosts();
     });
   }
 
-  bindEnterSubmit(commentContent, commentForm);
+  L.bindEnterSubmit(commentContent, commentForm);
 
   if (commentForm) {
     commentForm.addEventListener('submit', async function (ev) {
       ev.preventDefault();
-      setMsg(commentMsg, '');
+      L.setMsg(commentMsg, '');
       if (!currentPostId) return;
       var nick = requireNickname();
       if (!nick) return;
       var text = commentContent.value.trim();
       var pw = commentPassword.value;
-      if (!text) { setMsg(commentMsg, '댓글 내용을 적어 주세요.', true); commentContent.focus(); return; }
-      if (text.length > 1000) { setMsg(commentMsg, '댓글은 1000자까지 쓸 수 있어요.', true); return; }
-      if (pw.length < 4) { setMsg(commentMsg, '삭제용 비밀번호는 4자 이상으로 정해 주세요.', true); commentPassword.focus(); return; }
+      if (!text) { L.setMsg(commentMsg, '댓글 내용을 적어 주세요.', true); commentContent.focus(); return; }
+      if (text.length > 1000) { L.setMsg(commentMsg, '댓글은 1000자까지 쓸 수 있어요.', true); return; }
+      if (pw.length < 4) { L.setMsg(commentMsg, '삭제용 비밀번호는 4자 이상으로 정해 주세요.', true); commentPassword.focus(); return; }
       var now = Date.now();
       if (now < commentCooldownUntil) {
-        setMsg(commentMsg, '잠깐만요, 조금 뒤에 다시 올려 주세요.', true);
+        L.setMsg(commentMsg, '잠깐만요, 조금 뒤에 다시 올려 주세요.', true);
         return;
       }
       commentSubmit.disabled = true;
@@ -709,7 +485,7 @@
       });
       commentSubmit.disabled = false;
       if (res.error) {
-        setMsg(commentMsg, errText(res.error), true);
+        L.setMsg(commentMsg, L.errText(res.error), true);
         return;
       }
       commentCooldownUntil = Date.now() + 3000;
@@ -720,7 +496,6 @@
   }
 
   /* ---------- start ---------- */
-  loadChat();
-  subscribeChat();
+  room.start();
   loadPosts();
 })();

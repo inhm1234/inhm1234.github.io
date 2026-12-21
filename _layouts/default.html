@@ -10,6 +10,7 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  {% unless page.url == '/lounge/' %}{% include chat-widget.html %}{% endunless %}
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
 </html>
