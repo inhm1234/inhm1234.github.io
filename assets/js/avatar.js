@@ -1334,6 +1334,7 @@
       // 코랄 밴드
       var bandT = { base: '#f08a6c', shadow: '#c9664a', highlight: '#ffb7a0' };
       var mbnd = newMask();
+      maskH(mbnd, 9, 6, 30);
       maskH(mbnd, 10, 7, 29);
       maskH(mbnd, 11, 8, 28);
       var gbnd = new Grid();
