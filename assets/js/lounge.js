@@ -5,17 +5,70 @@
   if (!L) return;
 
   var $ = function (id) { return document.getElementById(id); };
+  var AA = window.AuthAvatar;
+  var AS = window.AvatarSystem;
 
   var db = L.createDb();
 
-  /* ---------- nickname ---------- */
+  /* ---------- nickname + 내 프로필 바 ---------- */
   var nickInput = $('lounge-nickname');
   var lastNick = '';
   var room = null;
+  var loungeHead = document.querySelector('.lounge-head');
+  var meAvatar = $('lounge-me-avatar');
+  var meNick = $('lounge-me-nick');
+  var meState = $('lounge-me-state');
+  var mePoints = $('lounge-me-points');
+  var meProfileBtn = $('lounge-me-profile');
+  var openEditBtn = $('lounge-open-edit');
+  var openShopBtn = $('lounge-open-shop');
+
+  function currentUser() {
+    return AA && typeof AA.getUser === 'function' ? AA.getUser() : null;
+  }
 
   function getNickname() {
+    var u = currentUser();
+    if (u && u.nickname) return u.nickname;
     return nickInput ? nickInput.value.trim() : L.readNickname();
   }
+
+  function renderLoungeMe() {
+    var u = currentUser();
+    if (loungeHead) loungeHead.classList.toggle('is-member', !!u);
+    if (meAvatar && AS) {
+      AS.mount(meAvatar, u && u.avatar_config ? u.avatar_config : AS.guestAvatar(), { label: u ? u.nickname : '손님' });
+    }
+    if (meNick) meNick.textContent = u ? u.nickname : '손님';
+    if (meState) meState.textContent = u ? '@' + u.username + ' · 로그인됨' : '로그인 / 가입';
+    if (mePoints) {
+      mePoints.textContent = u ? (u.points + 'P') : '비회원';
+      mePoints.classList.toggle('is-guest', !u);
+    }
+    if (meProfileBtn) {
+      meProfileBtn.setAttribute('aria-label', u ? (u.nickname + '님 아바타와 포인트 열기') : '로그인하고 아바타 만들기');
+    }
+    if (openEditBtn) openEditBtn.textContent = u ? '꾸미기' : '로그인';
+    if (openShopBtn) openShopBtn.textContent = '상점';
+  }
+
+  function openMe(tab) {
+    if (!AA) return;
+    AA.openModal(AA.isLoggedIn() ? tab : 'login');
+  }
+
+  if (meProfileBtn) meProfileBtn.addEventListener('click', function () { openMe('profile'); });
+  if (openEditBtn) openEditBtn.addEventListener('click', function () { openMe('profile'); });
+  if (openShopBtn) openShopBtn.addEventListener('click', function () { openMe('shop'); });
+
+  if (AA) {
+    AA.onChange(function () {
+      renderLoungeMe();
+      refreshOwnMessages();
+      syncPresenceNick();
+    });
+  }
+  renderLoungeMe();
 
   function saveNickname(value) {
     var v = (value || '').trim();
@@ -63,6 +116,8 @@
 
   /* 닉네임은 비어 있지 않다. 혹시 비웠다면 마지막 닉네임이나 새 랜덤 닉네임으로 채워 준다. */
   function requireNickname() {
+    var u = currentUser();
+    if (u && u.nickname) return u.nickname.slice(0, 20);
     if (!nickInput) return L.ensureNickname().slice(0, 20);
     var nick = getNickname();
     if (!nick) {
@@ -115,7 +170,11 @@
       msg: $('chat-msg'),
       online: $('chat-online')
     },
-    getNickname: getNickname,
+    getNickname: function () {
+      var u = currentUser();
+      if (u && u.nickname) return u.nickname;
+      return getNickname();
+    },
     ensureNickname: requireNickname,
     formatOnline: L.formatLoungeOnline
   });
@@ -185,12 +244,16 @@
 
     var meta = document.createElement('span');
     meta.className = 'board-item-meta';
+    var avatar = document.createElement('span');
+    avatar.className = 'board-item-avatar';
+    avatar.innerHTML = L.avatarHtml(post, post.nickname);
     var nick = document.createElement('span');
-    nick.className = 'board-item-nick';
+    nick.className = 'board-item-nick' + (AS && post.name_color ? ' ' + AS.nameColorClass(post.name_color) : '');
     nick.textContent = post.nickname;
     var date = document.createElement('time');
     date.dateTime = post.created_at || '';
     date.textContent = L.fmtDate(post.created_at);
+    meta.appendChild(avatar);
     meta.appendChild(nick);
     meta.appendChild(date);
 
@@ -205,7 +268,7 @@
     boardList.innerHTML = '<p class="board-empty">글을 불러오는 중…</p>';
     var postsRes = await db
       .from('blog_posts')
-      .select('id,nickname,title,created_at')
+      .select('id,nickname,title,created_at,user_id,avatar_snapshot,name_color,bubble_style')
       .order('created_at', { ascending: false })
       .limit(100);
     if (postsRes.error) {
@@ -269,13 +332,15 @@
         p_nickname: nick,
         p_title: title,
         p_content: content,
-        p_password: pw
+        p_password: pw,
+        p_token: (AA && AA.getToken()) || null
       });
       postSubmit.disabled = false;
       if (res.error) {
         L.setMsg(postMsg, L.errText(res.error), true);
         return;
       }
+      if (AA && AA.isLoggedIn()) { try { AA.refresh(); } catch (e) {} }
       postCooldownUntil = Date.now() + 5000;
       postTitle.value = '';
       postContent.value = '';
@@ -303,8 +368,12 @@
 
       var head = document.createElement('div');
       head.className = 'comment-head';
+      var cAvatar = document.createElement('span');
+      cAvatar.className = 'comment-avatar';
+      cAvatar.innerHTML = L.avatarHtml(c, c.nickname);
       var who = document.createElement('strong');
       who.textContent = c.nickname;
+      if (AS && c.name_color) who.className = AS.nameColorClass(c.name_color);
       var time = document.createElement('time');
       time.dateTime = c.created_at;
       time.textContent = L.fmtDateTime(c.created_at);
@@ -312,6 +381,7 @@
       delBtn.type = 'button';
       delBtn.className = 'comment-del';
       delBtn.textContent = '삭제';
+      head.appendChild(cAvatar);
       head.appendChild(who);
       head.appendChild(time);
       head.appendChild(delBtn);
@@ -372,7 +442,7 @@
     if (!currentPostId) return;
     var res = await db
       .from('blog_comments')
-      .select('id,post_id,nickname,content,created_at')
+      .select('id,post_id,nickname,content,created_at,user_id,avatar_snapshot,name_color,bubble_style')
       .eq('post_id', currentPostId)
       .order('created_at', { ascending: true })
       .limit(500);
@@ -398,7 +468,7 @@
 
     var res = await db
       .from('blog_posts')
-      .select('id,nickname,title,content,created_at')
+      .select('id,nickname,title,content,created_at,user_id,avatar_snapshot,name_color,bubble_style')
       .eq('id', id)
       .maybeSingle();
     if (res.error) {
@@ -412,7 +482,21 @@
       return;
     }
     if (detailTitle) detailTitle.textContent = res.data.title;
-    if (detailMeta) detailMeta.textContent = res.data.nickname + ' · ' + L.fmtDateTime(res.data.created_at);
+    if (detailMeta) {
+      detailMeta.innerHTML = '';
+      var dAvatar = document.createElement('span');
+      dAvatar.className = 'board-detail-avatar';
+      dAvatar.innerHTML = L.avatarHtml(res.data, res.data.nickname);
+      var dWho = document.createElement('strong');
+      dWho.textContent = res.data.nickname;
+      if (AS && res.data.name_color) dWho.className = AS.nameColorClass(res.data.name_color);
+      var dTime = document.createElement('time');
+      dTime.dateTime = res.data.created_at || '';
+      dTime.textContent = L.fmtDateTime(res.data.created_at);
+      detailMeta.appendChild(dAvatar);
+      detailMeta.appendChild(dWho);
+      detailMeta.appendChild(dTime);
+    }
     if (detailContent) detailContent.textContent = res.data.content;
     await refreshComments();
     if (boardDetailView && boardDetailView.scrollIntoView) {
@@ -481,13 +565,15 @@
         p_post_id: currentPostId,
         p_nickname: nick,
         p_content: text,
-        p_password: pw
+        p_password: pw,
+        p_token: (AA && AA.getToken()) || null
       });
       commentSubmit.disabled = false;
       if (res.error) {
         L.setMsg(commentMsg, L.errText(res.error), true);
         return;
       }
+      if (AA && AA.isLoggedIn()) { try { AA.refresh(); } catch (e) {} }
       commentCooldownUntil = Date.now() + 3000;
       commentContent.value = '';
       commentPassword.value = '';

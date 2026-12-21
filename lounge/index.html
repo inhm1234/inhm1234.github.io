@@ -1,14 +1,30 @@
 ---
 layout: default
 title: "쉼터"
-description: "가입 없이 닉네임만 적고 바로 쓰는 자유게시판과 실시간 채팅방입니다."
+description: "닉네임만으로도 바로 쓰고, 로그인하면 아바타 꾸미기와 포인트를 모을 수 있는 자유게시판·실시간 채팅방입니다."
 permalink: /lounge/
 ---
 <section class="wrap page-head lounge-head">
   <h1>쉼터</h1>
-  <div class="lounge-nick" title="닉네임을 바꾸려면 눌러서 고쳐 주세요">
-    <label for="lounge-nickname">닉네임</label>
-    <input id="lounge-nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="닉네임" spellcheck="false" enterkeyhint="done">
+  <div class="lounge-head-tools">
+    <div class="lounge-nick" id="lounge-nick-wrap" title="닉네임을 바꾸려면 눌러서 고쳐 주세요">
+      <label for="lounge-nickname">닉네임</label>
+      <input id="lounge-nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="닉네임" spellcheck="false" enterkeyhint="done">
+    </div>
+    <div class="lounge-me" id="lounge-me">
+      <button type="button" class="lounge-me-card" id="lounge-me-profile" aria-label="내 아바타와 포인트 열기" title="아바타 꾸미기 · 포인트 상점">
+        <span class="lounge-me-avatar" id="lounge-me-avatar" aria-hidden="true"></span>
+        <span class="lounge-me-text">
+          <strong id="lounge-me-nick">손님</strong>
+          <span id="lounge-me-state">로그인 / 가입</span>
+        </span>
+        <span class="lounge-me-points" id="lounge-me-points">비회원</span>
+      </button>
+      <div class="lounge-me-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="lounge-open-edit">꾸미기</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lounge-open-shop">상점</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -104,5 +120,7 @@ permalink: /lounge/
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script src="{{ '/assets/js/avatar.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/lounge-core.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/auth-avatar-modal.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/lounge.js' | relative_url }}"></script>

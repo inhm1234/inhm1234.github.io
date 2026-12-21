@@ -1,6 +1,7 @@
 /* 상상둥의 작업실 · 쉼터 공용 모듈
  * - Supabase 설정, 랜덤 닉네임(localStorage), 실시간 채팅방(읽기·구독·접속자·보내기) 로직을
  *   /lounge/ 페이지(lounge.js)와 전 페이지 플로팅 위젯(chat-widget.js)이 함께 쓴다.
+ * - 로그인 회원(AuthAvatar)이면 닉네임·아바타 스냅샷·닉네임 색·말풍선 스타일이 함께 저장된다.
  */
 (function (global) {
   'use strict';
@@ -14,6 +15,7 @@
   var CHAT_LIMIT = 80;
   var CHAT_MAX = 500;
   var CHAT_COOLDOWN_MS = 2000;
+  var CHAT_SELECT = 'id,nickname,message,created_at,user_id,avatar_snapshot,name_color,bubble_style';
 
   var NICK_WORDS = [
     '여행자', '산책냥', '구름빵', '느린달', '창가자리', '따뜻한차', '낮잠고양이', '산들바람',
@@ -50,8 +52,8 @@
     if (!msg || /Failed to fetch|NetworkError|Load failed|fetch failed/i.test(msg)) {
       return '연결이 잠시 끊겼어요. 인터넷을 확인하고 다시 해 보세요.';
     }
-    if (/blog_create_post|blog_delete_post|blog_create_comment|blog_delete_comment/.test(msg) && /function/i.test(msg)) {
-      return '지금은 글을 저장할 수 없어요. 잠시 뒤 다시 해 보세요.';
+    if (/blog_create_post|blog_delete_post|blog_create_comment|blog_delete_comment|blog_send_chat/.test(msg) && /function/i.test(msg)) {
+      return '지금은 저장할 수 없어요. 잠시 뒤 다시 해 보세요.';
     }
     return msg;
   }
@@ -115,6 +117,29 @@
       writeNickname(nick);
     }
     return nick;
+  }
+
+  function authUser() {
+    var A = global.AuthAvatar;
+    return A && typeof A.getUser === 'function' ? A.getUser() : null;
+  }
+
+  function authToken() {
+    var A = global.AuthAvatar;
+    return A && typeof A.getToken === 'function' ? A.getToken() : '';
+  }
+
+  function displayNickname(guestNick) {
+    var u = authUser();
+    if (u && u.nickname) return u.nickname;
+    return guestNick || readNickname();
+  }
+
+  function avatarHtml(row, label) {
+    var AS = global.AvatarSystem;
+    if (!AS) return '';
+    var cfg = row && row.avatar_snapshot ? row.avatar_snapshot : AS.guestAvatar();
+    return AS.svg(cfg, { label: label || (row && row.nickname) || '손님' });
   }
 
   /* ---------- online count text ---------- */
@@ -190,6 +215,20 @@
     var cooldownUntil = 0;
     var presenceChannel = null;
     var onlineCount = 0;
+    var msgTimer = null;
+
+    function myNick() {
+      var u = authUser();
+      if (u && u.nickname) return u.nickname;
+      return getNick();
+    }
+
+    function isMineRow(row) {
+      var u = authUser();
+      if (u) return !!row && row.user_id === u.id;
+      var me = getNick();
+      return !!me && !!row && !row.user_id && row.nickname === me;
+    }
 
     function scrollToBottom() {
       if (log) log.scrollTop = log.scrollHeight;
@@ -197,15 +236,21 @@
 
     function refreshOwnMessages() {
       if (!log) return;
-      var me = getNick();
-      var items = log.querySelectorAll('.chat-item');
-      items.forEach(function (el) {
-        el.classList.toggle('is-mine', !!me && el.dataset.nickname === me);
+      var items = log.querySelectorAll('.chat-line');
+      items.forEach(function (line) {
+        var row = {
+          user_id: line.dataset.userId || null,
+          nickname: line.dataset.nickname || ''
+        };
+        var mine = isMineRow(row);
+        line.classList.toggle('is-mine', mine);
+        var item = line.querySelector('.chat-item');
+        if (item) item.classList.toggle('is-mine', mine);
       });
     }
 
     function ensureEmpty() {
-      if (log && !log.querySelector('.chat-item')) {
+      if (log && !log.querySelector('.chat-line')) {
         var p = document.createElement('p');
         p.className = 'chat-empty';
         p.textContent = emptyText;
@@ -221,17 +266,32 @@
 
       var nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
 
-      var item = document.createElement('div');
+      var AS = global.AvatarSystem;
       var nick = row.nickname || '손님';
-      var mine = !!getNick() && nick === getNick();
-      item.className = 'chat-item' + (mine ? ' is-mine' : '');
+      var mine = isMineRow(row);
+      var line = document.createElement('div');
+      line.className = 'chat-line' + (mine ? ' is-mine' : '');
+      line.dataset.id = row.id;
+      line.dataset.nickname = nick;
+      line.dataset.userId = row.user_id || '';
+
+      var av = document.createElement('span');
+      av.className = 'chat-avatar';
+      if (AS) av.innerHTML = avatarHtml(row, nick);
+
+      var item = document.createElement('div');
+      var nameColor = row.name_color && row.name_color !== 'default' ? AS.nameColorClass(row.name_color) : '';
+      var bubble = row.bubble_style && row.bubble_style !== 'default' ? AS.bubbleClass(row.bubble_style) : '';
+      item.className = 'chat-item' + (mine ? ' is-mine' : '') + (nameColor ? ' ' + nameColor : '') + (bubble ? ' ' + bubble : '');
       item.dataset.id = row.id;
       item.dataset.nickname = nick;
+      item.dataset.userId = row.user_id || '';
 
       var head = document.createElement('div');
       head.className = 'chat-item-head';
       var who = document.createElement('strong');
       who.textContent = nick;
+      if (nameColor) who.className = nameColor;
       var time = document.createElement('time');
       time.dateTime = row.created_at || '';
       time.textContent = fmtTime(row.created_at);
@@ -243,7 +303,9 @@
 
       item.appendChild(head);
       item.appendChild(body);
-      log.appendChild(item);
+      line.appendChild(av);
+      line.appendChild(item);
+      log.appendChild(line);
 
       if (isNew || nearBottom) scrollToBottom();
       if (isNew) {
@@ -255,7 +317,7 @@
     async function load() {
       var res = await db
         .from(CHAT_TABLE)
-        .select('id,nickname,message,created_at')
+        .select(CHAT_SELECT)
         .order('created_at', { ascending: false })
         .limit(CHAT_LIMIT);
       if (res.error) {
@@ -279,7 +341,7 @@
     function syncPresenceNick() {
       if (!presenceChannel) return;
       try {
-        var p = presenceChannel.track({ nickname: (getNick() || '손님').slice(0, 20) });
+        var p = presenceChannel.track({ nickname: (myNick() || '손님').slice(0, 20) });
         if (p && typeof p.catch === 'function') p.catch(function () {});
       } catch (e) {}
     }
@@ -328,6 +390,7 @@
       form.addEventListener('submit', async function (ev) {
         ev.preventDefault();
         setMsg(msg, '');
+        if (msgTimer) { clearTimeout(msgTimer); msgTimer = null; }
         var nick = needNick();
         if (!nick) return;
         var text = input.value.trim();
@@ -340,20 +403,37 @@
           return;
         }
         if (send) send.disabled = true;
-        var res = await db
-          .from(CHAT_TABLE)
-          .insert({ nickname: nick, message: text })
-          .select('id,nickname,message,created_at')
-          .single();
+        var token = authToken();
+        var res = await db.rpc('blog_send_chat', {
+          p_token: token || null,
+          p_nickname: nick,
+          p_content: text
+        });
         if (send) send.disabled = false;
         if (res.error) {
           setMsg(msg, errText(res.error), true);
           return;
         }
+        var payload = res.data || {};
+        var row = payload.message;
+        if (!row) {
+          setMsg(msg, '메시지를 보내지 못했어요.', true);
+          return;
+        }
+        var AA = global.AuthAvatar;
+        if (AA && payload.user) {
+          try { AA.handleServerPayload(payload); } catch (e) {}
+        }
         cooldownUntil = Date.now() + CHAT_COOLDOWN_MS;
         input.value = '';
         if (count) updateCounter(input, count, CHAT_MAX, 400);
-        if (res.data) addChatMessage(res.data, true);
+        addChatMessage(row, true);
+        if (payload.earned > 0) {
+          setMsg(msg, '+' + payload.earned + 'P 적립됐어요.', false);
+          msgTimer = setTimeout(function () {
+            if (msg && msg.textContent.indexOf('P 적립') !== -1) setMsg(msg, '');
+          }, 2600);
+        }
         input.focus();
       });
     }
@@ -375,6 +455,7 @@
 
   global.LoungeCore = {
     SUPABASE_URL: SUPABASE_URL,
+    SUPABASE_KEY: SUPABASE_KEY,
     NICK_KEY: NICK_KEY,
     fmtTime: fmtTime,
     fmtDateTime: fmtDateTime,
@@ -387,6 +468,8 @@
     readNickname: readNickname,
     writeNickname: writeNickname,
     ensureNickname: ensureNickname,
+    displayNickname: displayNickname,
+    avatarHtml: avatarHtml,
     formatLoungeOnline: formatLoungeOnline,
     formatWidgetOnline: formatWidgetOnline,
     createDb: createDb,
