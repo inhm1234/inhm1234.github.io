@@ -577,7 +577,7 @@
       html =
         '<div class="auth-welcome">' +
           '<strong>쉼터 회원으로 로그인</strong>' +
-          '<p>로그인하면 매일 출석 20P를 받고, 아바타를 꾸미고, 채팅·글·댓글에 포인트를 모을 수 있어요.</p>' +
+          '<p>로그인하면 매일 출석 20P를 받고, 아바타를 꾸미고, 채팅·글·댓글·오늘의숲 활동(+10~15P)으로 포인트를 모을 수 있어요.</p>' +
         '</div>' +
         '<form class="auth-form" id="auth-login-form" novalidate>' +
           '<label class="auth-field"><span>아이디</span><input id="login-username" type="text" maxlength="16" autocomplete="username" placeholder="아이디" spellcheck="false"></label>' +
@@ -759,7 +759,7 @@
     if (!panel) return;
     var A = getAvatar();
     if (!state.user || !draft) {
-      panel.innerHTML = guestNoticeHtml('로그인하고 포인트 상점을 이용해 보세요', '출석·채팅·글·댓글로 포인트를 모아 아바타 파츠와 말풍선을 열 수 있어요.');
+      panel.innerHTML = guestNoticeHtml('로그인하고 포인트 상점을 이용해 보세요', '출석·채팅·글·댓글과 오늘의숲 활동(+10~15P)으로 포인트를 모아 아바타 파츠와 말풍선을 열 수 있어요.');
       return;
     }
     var cats = A.CATEGORIES.filter(function (c) {
@@ -823,7 +823,8 @@
     var panel = modalEl.querySelector('[data-auth-panel="points"]');
     if (!panel) return;
     if (!state.user) {
-      panel.innerHTML = guestNoticeHtml('포인트 내역을 확인하려면 로그인해 주세요', '회원은 출석·채팅·글·댓글 활동으로 포인트를 모을 수 있어요.');
+      panel.innerHTML = guestNoticeHtml('포인트 내역을 확인하려면 로그인해 주세요', '회원은 출석·채팅·글·댓글과 오늘의숲 활동(+10~15P)으로 포인트를 모을 수 있어요.') +
+        '<p class="points-forest-link"><a href="https://todayforest.pages.dev/app.html" target="_blank" rel="noopener">오늘의숲 가기 🌿</a></p>';
       return;
     }
     var logs = state.pointLogs || [];
@@ -847,8 +848,10 @@
           '<li><span>채팅 참여 <small>60초 간격 · 하루 5회</small></span><b>+5P</b></li>' +
           '<li><span>게시글 작성 <small>하루 3회</small></span><b>+15P</b></li>' +
           '<li><span>댓글 작성 <small>하루 5회</small></span><b>+5P</b></li>' +
+          '<li><span>오늘의숲 활동 <small>출석 +10P · 마음 기록 +15P · 편지 +5P</small></span><b>+10~15P</b></li>' +
         '</ul>' +
       '</section>' +
+      '<p class="points-forest-link"><a href="https://todayforest.pages.dev/app.html" target="_blank" rel="noopener">오늘의숲 가기 🌿</a></p>' +
       '<section class="points-history" aria-label="최근 포인트 내역">' +
         '<h3>최근 포인트 내역</h3>' +
         '<ul class="points-log-list">' + logHtml + '</ul>' +
