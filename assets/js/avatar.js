@@ -44,7 +44,7 @@
       { id: 'bg-ocean', name: '바다', price: 70 },
       { id: 'bg-starlight', name: '별빛', price: 80 },
       { id: 'bg-candy', name: '사탕', price: 90 },
-      { id: 'bg-snow', name: '눈 내리는 겨울', price: 70, isNew: true }
+      { id: 'bg-snow', name: '눈 내리는 겨울', price: 70 }
     ],
     body: [
       { id: 'body-peach', name: '복숭아', price: 0 },
@@ -62,7 +62,9 @@
       { id: 'outfit-sailor', name: '세일러', price: 80 },
       { id: 'outfit-hanbok', name: '한복', price: 100 },
       { id: 'outfit-space', name: '우주복', price: 120 },
-      { id: 'outfit-scarf', name: '주황 목도리', price: 60, isNew: true }
+      { id: 'outfit-scarf', name: '주황 목도리', price: 60 },
+      { id: 'outfit-cardigan', name: '가디건', price: 0, isNew: true },
+      { id: 'outfit-ribbon', name: '리본 원피스', price: 0, isNew: true }
     ],
     eyes: [
       { id: 'eyes-smile', name: '웃는 눈', price: 0 },
@@ -70,7 +72,9 @@
       { id: 'eyes-calm', name: '차분한 눈', price: 0 },
       { id: 'eyes-wink', name: '윙크', price: 40 },
       { id: 'eyes-star', name: '별 눈', price: 60 },
-      { id: 'eyes-sunglasses', name: '선글라스', price: 70 }
+      { id: 'eyes-sunglasses', name: '선글라스', price: 70 },
+      { id: 'eyes-lash', name: '속눈썹 눈', price: 0, isNew: true },
+      { id: 'eyes-heart', name: '하트 눈', price: 50, isNew: true }
     ],
     head: [
       { id: 'head-none', name: '민머리', price: 0 },
@@ -82,8 +86,12 @@
       { id: 'head-headset', name: '헤드셋', price: 80 },
       { id: 'head-cat', name: '고양이 귀', price: 90 },
       { id: 'head-crown', name: '왕관', price: 150 },
-      { id: 'head-explorer', name: '탐험가 모자', price: 60, isNew: true },
-      { id: 'head-santa', name: '산타 모자', price: 50, isNew: true }
+      { id: 'head-explorer', name: '탐험가 모자', price: 60 },
+      { id: 'head-santa', name: '산타 모자', price: 50 },
+      { id: 'head-long', name: '긴 웨이브', price: 0, isNew: true },
+      { id: 'head-ponytail', name: '포니테일', price: 0, isNew: true },
+      { id: 'head-beret', name: '베레모', price: 60, isNew: true },
+      { id: 'head-ribbon', name: '왕리본', price: 60, isNew: true }
     ],
     hair_color: [
       { id: 'brown', name: '밤색', price: 0 },
@@ -95,10 +103,10 @@
     ],
     pet: [
       { id: 'pet-none', name: '없음', price: 0 },
-      { id: 'pet-coffee', name: '따뜻한 커피', price: 50, isNew: true },
-      { id: 'pet-chick', name: '노란 병아리', price: 70, isNew: true },
-      { id: 'pet-slime', name: '픽셀 슬라임', price: 80, isNew: true },
-      { id: 'pet-cat', name: '치즈 고양이', price: 90, isNew: true }
+      { id: 'pet-coffee', name: '따뜻한 커피', price: 50 },
+      { id: 'pet-chick', name: '노란 병아리', price: 70 },
+      { id: 'pet-slime', name: '픽셀 슬라임', price: 80 },
+      { id: 'pet-cat', name: '치즈 고양이', price: 90 }
     ],
     name_color: [
       { id: 'default', name: '기본', price: 0 },
@@ -486,6 +494,66 @@
       g.set(9, 16, frame); g.set(26, 16, frame);
       g.set(12, 16, '#6a605a'); g.set(21, 16, '#6a605a');
       g.set(17, 21, mouth); g.set(18, 21, mouth);
+    } else if (id === 'eyes-lash') {
+      // 크고 또렷한 눈 + 위쪽 속눈썹 라인 + 날렵한 날개 속눈썹
+      var lashDark = '#33231f';
+      var lashPink = '#ff9ec2';
+      var lashPink2 = '#ffc7de';
+      var lashPinkD = '#f27ba8';
+      // 핑크 볼터치 (양쪽 볼)
+      g.rect(9, 18, 3, 1, lashPink2);
+      g.rect(9, 19, 3, 1, lashPink);
+      g.set(9, 17, lashPink2); g.set(10, 17, lashPink2);
+      g.set(11, 18, lashPink); g.set(9, 20, lashPink2);
+      g.rect(24, 18, 3, 1, lashPink2);
+      g.rect(24, 19, 3, 1, lashPink);
+      g.set(25, 17, lashPink2); g.set(26, 17, lashPink2);
+      g.set(24, 18, lashPink); g.set(26, 20, lashPink2);
+      g.set(10, 19, lashPinkD); g.set(25, 19, lashPinkD);
+      // 왼쪽 눈 (y15-17)
+      g.set(10, 14, lashDark); g.set(10, 15, lashDark); g.set(11, 14, lashDark);
+      g.hline(15, 11, 14, lashDark);
+      g.set(11, 16, '#ffffff'); g.set(12, 16, lashDark); g.set(13, 16, lashDark);
+      g.set(11, 17, lashDark); g.set(12, 17, '#6b4a42'); g.set(13, 17, lashDark);
+      // 오른쪽 눈 (좌우 대칭)
+      g.set(25, 14, lashDark); g.set(25, 15, lashDark); g.set(24, 14, lashDark);
+      g.hline(15, 21, 24, lashDark);
+      g.set(24, 16, '#ffffff'); g.set(23, 16, lashDark); g.set(22, 16, lashDark);
+      g.set(24, 17, lashDark); g.set(23, 17, '#6b4a42'); g.set(22, 17, lashDark);
+      // 작고 귀여운 입
+      g.set(16, 20, '#d98a8a'); g.set(19, 20, '#d98a8a');
+      g.set(17, 21, '#d9646f'); g.set(18, 21, '#d9646f');
+      g.set(17, 22, '#f2a0a0'); g.set(18, 22, '#f2a0a0');
+    } else if (id === 'eyes-heart') {
+      // 반짝이는 하트 포인트 눈빛 (y15-19)
+      var hp = '#ff5f7e';
+      var hpD = '#d13f5e';
+      var hpH = '#ffd1dc';
+      var hpBlush = '#ffa9c6';
+      var hpBlush2 = '#ffd0e0';
+      // 핑크 볼터치
+      g.rect(9, 18, 2, 1, hpBlush2); g.rect(9, 19, 2, 1, hpBlush);
+      g.rect(25, 18, 2, 1, hpBlush2); g.rect(25, 19, 2, 1, hpBlush);
+      g.set(9, 20, hpBlush2); g.set(26, 20, hpBlush2);
+      // 왼쪽 하트 (x11-15, y15-19)
+      g.set(11, 15, hp); g.set(12, 15, hp); g.set(14, 15, hp); g.set(15, 15, hp);
+      g.hline(16, 11, 15, hp);
+      g.hline(17, 11, 15, hp);
+      g.hline(18, 12, 14, hp);
+      g.set(13, 19, hp);
+      g.set(12, 16, '#ffffff'); g.set(13, 16, hpH);
+      g.set(14, 17, hpD); g.set(15, 17, hpD); g.set(14, 18, hpD); g.set(13, 19, hpD);
+      // 오른쪽 하트 (x20-24, y15-19, 좌우 대칭)
+      g.set(20, 15, hp); g.set(21, 15, hp); g.set(23, 15, hp); g.set(24, 15, hp);
+      g.hline(16, 20, 24, hp);
+      g.hline(17, 20, 24, hp);
+      g.hline(18, 21, 23, hp);
+      g.set(22, 19, hp);
+      g.set(23, 16, '#ffffff'); g.set(22, 16, hpH);
+      g.set(21, 17, hpD); g.set(20, 17, hpD); g.set(21, 18, hpD); g.set(22, 19, hpD);
+      // 귀여운 입
+      g.set(16, 20, '#d98a8a'); g.set(19, 20, '#d98a8a');
+      g.set(17, 21, '#d9646f'); g.set(18, 21, '#d9646f');
     } else {
       // eyes-round (기본)
       g.set(12, 15, white); g.set(13, 15, dark); g.set(12, 16, dark); g.set(13, 16, dark);
@@ -708,6 +776,108 @@
       return g;
     }
 
+    if (id === 'outfit-cardigan') {
+      var cg = { base: '#ead8bf', shadow: '#c9b08e', highlight: '#fff4e2' };
+      var blouse = { base: '#fffaf5', shadow: '#e5d9c9', highlight: '#ffffff' };
+      var cbtn = { base: '#e07a5f', shadow: '#b85a42', highlight: '#f7a58f' };
+      paintMask(g, m, cg, { shadowDepth: 2, highlightDepth: 2 });
+      // V넥 안쪽의 칼라 블라우스
+      family(g, function (x, y) {
+        if (y === 26) return x >= 15 && x <= 20;
+        if (y === 27) return x >= 15 && x <= 20;
+        if (y === 28) return x >= 16 && x <= 19;
+        if (y === 29) return x >= 17 && x <= 18;
+        if (y === 30) return x >= 17 && x <= 18;
+        return false;
+      }, cg, blouse);
+      // 칼라 블라우스의 뾰족한 깃 (V 바깥쪽)
+      family(g, function (x, y) {
+        if (y === 26) return (x === 13 || x === 14 || x === 21 || x === 22);
+        if (y === 27) return (x === 13 || x === 14 || x === 21 || x === 22);
+        if (y === 28) return (x === 14 || x === 15 || x === 20 || x === 21);
+        return false;
+      }, cg, blouse);
+      // 깃 그림자 포인트
+      g.set(14, 27, '#e5d9c9'); g.set(21, 27, '#e5d9c9');
+      g.set(17, 27, '#e5d9c9'); g.set(18, 27, '#e5d9c9');
+      // V넥 라인의 카디건 꽈배기 뜨기 결
+      family(g, function (x, y) {
+        if (y < 28 || y > 35) return false;
+        return x === 18 || x === 19;
+      }, cg, { base: '#e0c9ab', shadow: '#c0a683', highlight: '#f7e9d2' });
+      // 니트 세로 골
+      for (x = 8; x <= 27; x += 4) {
+        family(g, function (px, py) { return px === x && py >= 31 && py <= 35; }, cg, { base: '#ddc8a8', shadow: '#bfa481', highlight: '#f5e6cf' });
+      }
+      // 단추 3개
+      var cy2;
+      for (cy2 = 30; cy2 <= 34; cy2 += 2) {
+        family(g, function (x, y) { return y === cy2 && (x === 17 || x === 18); }, cg, cbtn);
+        g.set(17, cy2, '#f7a58f'); g.set(18, cy2, '#c9664a');
+      }
+      // 포켓 라인
+      family(g, function (x, y) {
+        return (y === 32 && ((x >= 8 && x <= 11) || (x >= 24 && x <= 27))) ||
+               (y === 33 && (x === 8 || x === 11 || x === 24 || x === 27));
+      }, cg, { base: '#c2aa86', shadow: '#a98f6c', highlight: '#e0cbae' });
+      g.outline(OUTLINE);
+      return g;
+    }
+
+    if (id === 'outfit-ribbon') {
+      var dres = { base: '#f4978e', shadow: '#d3706a', highlight: '#ffc4ba' };
+      var collar = { base: '#fffaf4', shadow: '#e6d8c7', highlight: '#ffffff' };
+      var bow = { base: '#e0504a', shadow: '#b03734', highlight: '#ff8b82' };
+      var knot = { base: '#f06a62', shadow: '#c6453f', highlight: '#ffaea6' };
+      var trim = { base: '#fff6ee', shadow: '#e0d2c0', highlight: '#ffffff' };
+      paintMask(g, m, dres, { shadowDepth: 2, highlightDepth: 2 });
+      // 귀여운 둥근 칼라 (피터팬 칼라)
+      family(g, function (x, y) {
+        if (y === 26) return x >= 13 && x <= 22;
+        if (y === 27) return (x >= 11 && x <= 16) || (x >= 19 && x <= 24);
+        if (y === 28) return (x >= 12 && x <= 16) || (x >= 19 && x <= 23);
+        if (y === 29) return (x >= 14 && x <= 15) || (x >= 20 && x <= 21);
+        return false;
+      }, dres, collar);
+      // 칼라 안쪽 그림자 라인
+      g.set(15, 27, '#e6d8c7'); g.set(16, 27, '#e6d8c7'); g.set(19, 27, '#e6d8c7'); g.set(20, 27, '#e6d8c7');
+      g.set(16, 28, '#e6d8c7'); g.set(19, 28, '#e6d8c7');
+      // 가슴 리본 (나비 넥타이)
+      family(g, function (x, y) {
+        // 왼쪽 고리
+        if (y === 29 && x >= 15 && x <= 16) return true;
+        if ((y === 30 || y === 31) && x >= 13 && x <= 16) return true;
+        if (y === 32 && x >= 15 && x <= 16) return true;
+        // 오른쪽 고리
+        if (y === 29 && x >= 19 && x <= 20) return true;
+        if ((y === 30 || y === 31) && x >= 19 && x <= 22) return true;
+        if (y === 32 && x >= 19 && x <= 20) return true;
+        return false;
+      }, dres, bow);
+      family(g, function (x, y) {
+        return (y === 29 || y === 30 || y === 31 || y === 32) && x >= 17 && x <= 18;
+      }, dres, knot);
+      // 리본 하이라이트 · 접힘선
+      g.set(14, 30, '#ff8b82'); g.set(14, 31, '#ff8b82'); g.set(21, 30, '#ff8b82'); g.set(21, 31, '#ff8b82');
+      g.set(16, 30, '#b03734'); g.set(16, 31, '#b03734'); g.set(19, 30, '#b03734'); g.set(19, 31, '#b03734');
+      g.set(17, 30, '#ffaea6'); g.set(17, 31, '#f06a62');
+      // 아래로 늘어진 리본 꼬리
+      family(g, function (x, y) {
+        if (y === 32 && (x === 16 || x === 19)) return true;
+        return false;
+      }, dres, bow);
+      family(g, function (x, y) {
+        return (y === 33 && (x === 16 || x === 19)) || (y === 34 && (x === 15 || x === 20));
+      }, dres, bow);
+      // 치마 밑단 흰 레이스
+      family(g, function (x, y) { return y === 34 && x >= 4 && x <= 31; }, dres, trim);
+      family(g, function (x, y) { return y === 35 && ((x + y) % 2 === 0); }, dres, trim);
+      // 스커트 주름 포인트
+      family(g, function (x, y) { return y >= 32 && y <= 33 && (x === 9 || x === 12 || x === 23 || x === 26); }, dres, { base: '#e8847c', shadow: '#c2605b', highlight: '#f8aca3' });
+      g.outline(OUTLINE);
+      return g;
+    }
+
     // fallback
     var tf = { base: '#ef9b6d', shadow: '#cf7a4f', highlight: '#ffbd94' };
     paintMask(g, m, tf, { shadowDepth: 2, highlightDepth: 2 });
@@ -772,6 +942,40 @@
       paintMask(g, mc, hc, { shadowDepth: 1, highlightDepth: 1, leftDepth: 1 });
       g.set(11, 3, '#ffb3c1'); g.set(11, 4, '#ffb3c1'); g.set(12, 4, '#ffb3c1'); g.set(12, 5, '#ffb3c1');
       g.set(24, 3, '#ffb3c1'); g.set(24, 4, '#ffb3c1'); g.set(23, 4, '#ffb3c1'); g.set(23, 5, '#ffb3c1');
+      g.outline(hc.outline);
+      return g;
+    }
+    if (id === 'head-long' || id === 'head-ribbon' || id === 'head-beret') {
+      var ml = newMask();
+      maskH(ml, 5, 14, 21);
+      maskH(ml, 6, 11, 24);
+      maskH(ml, 7, 9, 26);
+      maskH(ml, 8, 7, 28);
+      maskH(ml, 9, 6, 29);
+      maskH(ml, 10, 5, 30);
+      for (var yl = 11; yl <= 15; yl++) maskH(ml, yl, 5, 30);
+      for (yl = 16; yl <= 25; yl++) maskH(ml, yl, 4, 31);
+      maskH(ml, 26, 5, 30);
+      maskH(ml, 27, 6, 29);
+      paintMask(g, ml, hc, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
+      // 아래로 내려오는 웨이브 음영
+      for (yl = 12; yl <= 24; yl += 4) {
+        g.set(6, yl, hc.shadow); g.set(7, yl + 1, hc.shadow);
+        g.set(29, yl, hc.shadow); g.set(28, yl + 1, hc.shadow);
+      }
+      g.outline(hc.outline);
+      return g;
+    }
+    if (id === 'head-ponytail') {
+      var mp = newMask();
+      maskH(mp, 6, 14, 21);
+      maskH(mp, 7, 11, 24);
+      maskH(mp, 8, 9, 26);
+      maskH(mp, 9, 8, 27);
+      for (var yp = 10; yp <= 20; yp++) maskH(mp, yp, 8, 27);
+      maskH(mp, 21, 8, 9); maskH(mp, 21, 26, 27);
+      maskH(mp, 22, 8, 9); maskH(mp, 22, 26, 27);
+      paintMask(g, mp, hc, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
       g.outline(hc.outline);
       return g;
     }
@@ -1010,6 +1214,198 @@
       tbg.outline(OUTLINE);
       gs.over(tbg);
       return gs;
+    }
+
+    if (id === 'head-long') {
+      var glong = new Grid();
+      var mlong = newMask();
+      maskH(mlong, 5, 14, 21);
+      maskH(mlong, 6, 11, 24);
+      maskH(mlong, 7, 9, 26);
+      maskH(mlong, 8, 8, 27);
+      maskH(mlong, 9, 7, 28);
+      maskH(mlong, 10, 6, 29);
+      maskH(mlong, 11, 6, 29);
+      // 가르마가 있는 커튼 앞머리
+      maskH(mlong, 12, 6, 14); maskH(mlong, 12, 21, 29);
+      maskH(mlong, 13, 6, 10); maskH(mlong, 13, 25, 29);
+      // 어깨 아래까지 내려오는 풍성한 웨이브 옆머리
+      var lockL = [[12, 6, 12], [13, 6, 10], [14, 6, 10], [15, 5, 9], [16, 5, 9], [17, 5, 10], [18, 5, 9], [19, 5, 9], [20, 6, 10], [21, 6, 10], [22, 5, 9], [23, 5, 9], [24, 5, 9], [25, 4, 9], [26, 4, 9], [27, 5, 10], [28, 5, 10], [29, 5, 10], [30, 5, 9], [31, 5, 9], [32, 6, 9], [33, 7, 8]];
+      var li;
+      for (li = 0; li < lockL.length; li++) {
+        maskH(mlong, lockL[li][0], lockL[li][1], lockL[li][2]);
+        maskH(mlong, lockL[li][0], 35 - lockL[li][2], 35 - lockL[li][1]);
+      }
+      paintMask(glong, mlong, hc, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
+      // 웨이브 결 (그림자 · 하이라이트)
+      var lsh = [[7, 16], [8, 17], [8, 20], [7, 21], [7, 25], [8, 26], [8, 29], [7, 30]];
+      for (li = 0; li < lsh.length; li++) {
+        if (glong.get(lsh[li][0], lsh[li][1])) glong.set(lsh[li][0], lsh[li][1], hc.shadow);
+        if (glong.get(35 - lsh[li][0], lsh[li][1])) glong.set(35 - lsh[li][0], lsh[li][1], hc.shadow);
+      }
+      var lhi = [[6, 15], [6, 22], [6, 28], [13, 9], [22, 9], [12, 7]];
+      for (li = 0; li < lhi.length; li++) {
+        var lc0 = glong.get(lhi[li][0], lhi[li][1]);
+        if (lc0 && lc0 !== hc.shadow) glong.set(lhi[li][0], lhi[li][1], hc.highlight);
+        var lc1 = glong.get(35 - lhi[li][0], lhi[li][1]);
+        if (lc1 && lc1 !== hc.shadow) glong.set(35 - lhi[li][0], lhi[li][1], hc.highlight);
+      }
+      glong.outline(hc.outline);
+      return glong;
+    }
+
+    if (id === 'head-ponytail') {
+      var gpt = new Grid();
+      var mpt = newMask();
+      maskH(mpt, 6, 14, 21);
+      maskH(mpt, 7, 11, 24);
+      maskH(mpt, 8, 9, 26);
+      maskH(mpt, 9, 8, 27);
+      for (var yq = 10; yq <= 12; yq++) maskH(mpt, yq, 8, 27);
+      // 깔끔한 일자 앞머리 (밑단 살짝 숨｜결)
+      maskH(mpt, 13, 8, 10); maskH(mpt, 13, 16, 18); maskH(mpt, 13, 25, 27);
+      maskH(mpt, 14, 8, 9); maskH(mpt, 14, 26, 27);
+      maskH(mpt, 15, 8, 9); maskH(mpt, 15, 26, 27);
+      paintMask(gpt, mpt, hc, { shadowDepth: 1, highlightDepth: 2, leftDepth: 1 });
+      // 앞머리 결 하이라이트
+      gpt.set(12, 10, hc.highlight); gpt.set(16, 10, hc.highlight); gpt.set(21, 10, hc.highlight); gpt.set(24, 10, hc.highlight);
+      gpt.outline(hc.outline);
+      // 오른쪽으로 묶어 내린 포니테일
+      var gtail = new Grid();
+      var mtail = newMask();
+      var tailRows = [[10, 27, 29], [11, 28, 31], [12, 29, 32], [13, 29, 32], [14, 29, 32], [15, 29, 32], [16, 29, 32], [17, 29, 32], [18, 28, 32], [19, 28, 31], [20, 28, 31], [21, 28, 31], [22, 27, 31], [23, 27, 30], [24, 27, 30], [25, 27, 30], [26, 26, 29], [27, 26, 29], [28, 26, 28], [29, 26, 28], [30, 26, 27]];
+      var ti;
+      for (ti = 0; ti < tailRows.length; ti++) maskH(mtail, tailRows[ti][0], tailRows[ti][1], tailRows[ti][2]);
+      paintMask(gtail, mtail, hc, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
+      var tw = [[30, 13], [30, 14], [29, 18], [29, 19], [29, 23], [28, 26], [28, 27]];
+      for (ti = 0; ti < tw.length; ti++) { if (gtail.get(tw[ti][0], tw[ti][1])) gtail.set(tw[ti][0], tw[ti][1], hc.shadow); }
+      var th = [[29, 12], [29, 13], [28, 16], [28, 17], [27, 21], [27, 22], [26, 27]];
+      for (ti = 0; ti < th.length; ti++) { var tc0 = gtail.get(th[ti][0], th[ti][1]); if (tc0 && tc0 !== hc.shadow) gtail.set(th[ti][0], th[ti][1], hc.highlight); }
+      gtail.outline(hc.outline);
+      gpt.over(gtail);
+      // 코랄 머리끈 (작은 나비 매듭)
+      gpt.rect(26, 9, 4, 2, '#f26d5b');
+      gpt.set(26, 8, '#ff9c8a'); gpt.set(27, 8, '#f26d5b'); gpt.set(28, 8, '#f26d5b'); gpt.set(29, 8, '#ff9c8a');
+      gpt.set(26, 9, '#ff9c8a'); gpt.set(27, 9, '#ff9c8a');
+      gpt.set(28, 10, '#c7493b'); gpt.set(29, 10, '#c7493b');
+      gpt.set(25, 9, '#c7493b'); gpt.set(30, 9, '#c7493b');
+      return gpt;
+    }
+
+    if (id === 'head-beret') {
+      var gbr = new Grid();
+      var mbr = newMask();
+      maskH(mbr, 6, 12, 23);
+      maskH(mbr, 7, 10, 25);
+      maskH(mbr, 8, 8, 27);
+      maskH(mbr, 9, 7, 28);
+      maskH(mbr, 10, 6, 29);
+      maskH(mbr, 11, 6, 29);
+      maskH(mbr, 12, 7, 28);
+      maskH(mbr, 13, 8, 10); maskH(mbr, 13, 25, 27);
+      // 베레모 아래로 내려오는 긴 옆머리
+      var lockB = [[11, 6, 9], [12, 6, 10], [13, 6, 10], [14, 6, 10], [15, 5, 9], [16, 5, 9], [17, 5, 9], [18, 5, 9], [19, 5, 9], [20, 6, 10], [21, 6, 10], [22, 5, 9], [23, 5, 9], [24, 5, 9], [25, 5, 9], [26, 5, 9], [27, 5, 9], [28, 5, 9], [29, 5, 9], [30, 6, 9], [31, 6, 8]];
+      var bi;
+      for (bi = 0; bi < lockB.length; bi++) {
+        maskH(mbr, lockB[bi][0], lockB[bi][1], lockB[bi][2]);
+        maskH(mbr, lockB[bi][0], 35 - lockB[bi][2], 35 - lockB[bi][1]);
+      }
+      paintMask(gbr, mbr, hc, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
+      gbr.outline(hc.outline);
+      // 따뜻한 크림빛 베레모 크라운
+      var berT = { base: '#f5e7cd', shadow: '#d9c19a', highlight: '#fffaf0' };
+      var mber = newMask();
+      maskH(mber, 3, 15, 22);
+      maskH(mber, 4, 12, 24);
+      maskH(mber, 5, 9, 26);
+      maskH(mber, 6, 7, 28);
+      maskH(mber, 7, 6, 30);
+      maskH(mber, 8, 5, 31);
+      maskH(mber, 9, 5, 31);
+      maskH(mber, 10, 6, 30);
+      var gber = new Grid();
+      paintMask(gber, mber, berT, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
+      // 부드러운 주름 포인트
+      gber.set(19, 8, '#e8d5b4'); gber.set(20, 8, '#e8d5b4'); gber.set(22, 9, '#d9c19a');
+      gber.set(19, 4, '#fffaf0'); gber.set(13, 5, '#fffaf0'); gber.set(14, 5, '#fffaf0');
+      gber.set(27, 7, '#d9c19a'); gber.set(28, 8, '#d9c19a');
+      gber.outline(OUTLINE);
+      gbr.over(gber);
+      // 코랄 밴드
+      var bandT = { base: '#f08a6c', shadow: '#c9664a', highlight: '#ffb7a0' };
+      var mbnd = newMask();
+      maskH(mbnd, 10, 7, 29);
+      maskH(mbnd, 11, 8, 28);
+      var gbnd = new Grid();
+      paintMask(gbnd, mbnd, bandT, { shadowDepth: 1, highlightDepth: 1, leftDepth: 1 });
+      gbnd.outline('#8a4030');
+      gbr.over(gbnd);
+      // 베레모 꼭지
+      gbr.set(19, 2, '#c9a56d'); gbr.set(20, 2, '#e6c78e'); gbr.set(19, 3, '#a17c49'); gbr.set(20, 3, '#c9a56d');
+      return gbr;
+    }
+
+    if (id === 'head-ribbon') {
+      var grb = new Grid();
+      var mrb = newMask();
+      maskH(mrb, 5, 14, 21);
+      maskH(mrb, 6, 11, 24);
+      maskH(mrb, 7, 9, 26);
+      maskH(mrb, 8, 8, 27);
+      maskH(mrb, 9, 7, 28);
+      maskH(mrb, 10, 6, 29);
+      maskH(mrb, 11, 6, 29);
+      maskH(mrb, 12, 6, 14); maskH(mrb, 12, 21, 29);
+      maskH(mrb, 13, 6, 10); maskH(mrb, 13, 25, 29);
+      // 긴 생머리 옆머리
+      var lockR = [[12, 6, 12], [13, 6, 10], [14, 6, 10], [15, 6, 9], [16, 6, 9], [17, 6, 9], [18, 6, 9], [19, 6, 9], [20, 6, 9], [21, 6, 9], [22, 6, 9], [23, 6, 9], [24, 5, 9], [25, 5, 9], [26, 5, 9], [27, 5, 9], [28, 6, 9], [29, 6, 9], [30, 7, 9], [31, 7, 8]];
+      var ri;
+      for (ri = 0; ri < lockR.length; ri++) {
+        maskH(mrb, lockR[ri][0], lockR[ri][1], lockR[ri][2]);
+        maskH(mrb, lockR[ri][0], 35 - lockR[ri][2], 35 - lockR[ri][1]);
+      }
+      paintMask(grb, mrb, hc, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
+      var rh = [[7, 15], [7, 16], [7, 22], [7, 23], [7, 28], [8, 15], [8, 16]];
+      for (ri = 0; ri < rh.length; ri++) {
+        var rc0 = grb.get(rh[ri][0], rh[ri][1]);
+        if (rc0 && rc0 !== hc.shadow) grb.set(rh[ri][0], rh[ri][1], hc.highlight);
+        var rc1 = grb.get(35 - rh[ri][0], rh[ri][1]);
+        if (rc1 && rc1 !== hc.shadow) grb.set(35 - rh[ri][0], rh[ri][1], hc.highlight);
+      }
+      grb.outline(hc.outline);
+      // 코랄 머리띠 아치
+      var mhb = newMask();
+      maskH(mhb, 5, 14, 21);
+      maskH(mhb, 6, 11, 13); maskH(mhb, 6, 22, 24);
+      maskH(mhb, 7, 9, 10); maskH(mhb, 7, 25, 26);
+      maskH(mhb, 8, 7, 8); maskH(mhb, 8, 27, 28);
+      maskH(mhb, 9, 6, 7); maskH(mhb, 9, 28, 29);
+      maskH(mhb, 10, 6, 7); maskH(mhb, 10, 28, 29);
+      var ghb = new Grid();
+      paintMask(ghb, mhb, { base: '#ff8a78', shadow: '#d15b47', highlight: '#ffc0b0' }, { shadowDepth: 1, highlightDepth: 1, leftDepth: 1 });
+      ghb.outline('#8a3426');
+      grb.over(ghb);
+      // 왕리본 (코랄 나비 매듭)
+      var rbT = { base: '#ff7f6e', shadow: '#d1543f', highlight: '#ffb9ab' };
+      var mbowL = newMask();
+      maskH(mbowL, 3, 12, 15); maskH(mbowL, 4, 10, 16); maskH(mbowL, 5, 10, 16); maskH(mbowL, 6, 10, 16); maskH(mbowL, 7, 11, 16); maskH(mbowL, 8, 13, 16);
+      var mbowR = newMask();
+      maskH(mbowR, 3, 20, 23); maskH(mbowR, 4, 19, 25); maskH(mbowR, 5, 19, 25); maskH(mbowR, 6, 19, 25); maskH(mbowR, 7, 19, 24); maskH(mbowR, 8, 19, 22);
+      var gbowL = new Grid(); paintMask(gbowL, mbowL, rbT, { shadowDepth: 1, highlightDepth: 1, leftDepth: 1 }); gbowL.outline('#8a3426');
+      var gbowR = new Grid(); paintMask(gbowR, mbowR, rbT, { shadowDepth: 1, highlightDepth: 1, leftDepth: 1 }); gbowR.outline('#8a3426');
+      grb.over(gbowL); grb.over(gbowR);
+      // 리본 접힘 주름
+      grb.set(13, 5, '#d1543f'); grb.set(13, 6, '#d1543f'); grb.set(22, 5, '#d1543f'); grb.set(22, 6, '#d1543f');
+      grb.set(12, 4, '#ffb9ab'); grb.set(21, 4, '#ffb9ab');
+      // 가운데 매듭
+      var mknot = newMask();
+      maskH(mknot, 4, 16, 19); maskH(mknot, 5, 16, 19); maskH(mknot, 6, 16, 19); maskH(mknot, 7, 16, 19);
+      var gknot = new Grid(); paintMask(gknot, mknot, { base: '#ff9a88', shadow: '#d1543f', highlight: '#ffd0c4' }, { shadowDepth: 1, highlightDepth: 1, leftDepth: 1 }); gknot.outline('#8a3426');
+      grb.over(gknot);
+      // 리본 꼬리
+      grb.set(14, 9, '#ff7f6e'); grb.set(15, 9, '#e0604e'); grb.set(20, 9, '#e0604e'); grb.set(21, 9, '#ff7f6e');
+      grb.set(14, 10, '#d1543f'); grb.set(21, 10, '#d1543f');
+      return grb;
     }
 
     return hairShortGrid(hc);

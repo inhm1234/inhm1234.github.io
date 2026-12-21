@@ -691,6 +691,8 @@
     var current = profileCategory;
     if (!A.ITEMS[current]) current = profileCategory = 'bg';
     var items = A.ITEMS[current] || [];
+    // 새 파츠(NEW)를 카테고리 맨 앞에 배치해 쉽게 찾을 수 있게 한다.
+    items = items.slice().sort(function (a, b) { return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0); });
     var activeItemId = currentDraftItem(current);
     var previewCfg = draft.avatar;
 
