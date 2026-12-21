@@ -20,6 +20,28 @@
     });
   }
 
+  // Decorative loop videos: pause (poster stays visible) when the user prefers reduced motion.
+  var autoVideos = document.querySelectorAll('video[autoplay]');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (autoVideos.length && reduceMotion) {
+    var applyVideoMotion = function () {
+      var reduce = reduceMotion.matches;
+      for (var i = 0; i < autoVideos.length; i++) {
+        var v = autoVideos[i];
+        if (reduce) {
+          v.removeAttribute('autoplay');
+          try { v.pause(); } catch (e) {}
+        } else if (v.paused) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      }
+    };
+    applyVideoMotion();
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', applyVideoMotion);
+    else if (reduceMotion.addListener) reduceMotion.addListener(applyVideoMotion);
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {

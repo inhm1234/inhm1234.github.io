@@ -281,13 +281,39 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
 
 /* ---------- Hero ---------- */
 .hero {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding-top: 56px;
+  gap: 36px;
+  padding-top: 48px;
   padding-bottom: 10px;
 }
+
+.hero-copy { min-width: 0; }
+
+.hero-media {
+  position: relative;
+  min-width: 0;
+}
+.hero-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+}
+.hero-media .hero-stamp {
+  position: absolute;
+  left: -20px;
+  bottom: -20px;
+  width: 112px;
+  height: 112px;
+}
+.hero-media .stamp-text { font-size: 0.66rem; }
 
 .hero-title {
   margin: 0 0 16px;
@@ -311,6 +337,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   flex-shrink: 0;
   width: 132px;
   height: 132px;
+  z-index: 1;
   border: 2px dashed var(--accent);
   border-radius: 50%;
   display: flex;
@@ -327,9 +354,19 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
 .stamp-emoji { font-size: 1.9rem; line-height: 1; }
 .stamp-text { font-size: 0.72rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.04em; }
 
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .hero-media { max-width: 560px; }
+  .hero-media .hero-stamp { left: -8px; bottom: -16px; width: 104px; height: 104px; }
+}
+
 @media (max-width: 720px) {
   .hero { padding-top: 36px; }
   .hero-stamp { display: none; }
+  .hero-video { border-radius: 18px; }
 }
 
 /* ---------- Featured game card ---------- */
@@ -420,7 +457,12 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   overflow: hidden;
   line-height: 0;
 }
-.phone-shot img { display: block; width: 100%; height: auto; }
+.phone-shot img, .phone-shot video { display: block; width: 100%; height: auto; }
+.phone-video {
+  aspect-ratio: 430 / 863;
+  object-fit: cover;
+  background: var(--bg-soft);
+}
 
 .shot-main {
   position: relative;

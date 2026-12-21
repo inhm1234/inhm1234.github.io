@@ -6,8 +6,13 @@ layout: default
     <h1 class="hero-title">만들고, 걷고,<br><span class="hl">기록하는 곳</span></h1>
     <p class="hero-lead">1인 개발자 <strong>상상둥</strong>이 검색하다 찾아온 <strong>볼 것들</strong>, 바로 써먹는 <strong>나눌 것들</strong>, 직접 만든 게임과 서비스(<strong>쉴 곳들</strong>)를 차곡차곡 쌓아 가는 작업실입니다.</p>
   </div>
-  <div class="hero-stamp" aria-hidden="true">
-    <span class="stamp-text">since 2026<br>Seoul · 시흥</span>
+  <div class="hero-media">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" width="960" height="540" poster="{{ '/assets/img/hero-studio-poster.jpg' | relative_url }}" aria-hidden="true" tabindex="-1">
+      <source src="{{ '/assets/video/hero-studio.mp4' | relative_url }}" type="video/mp4">
+    </video>
+    <div class="hero-stamp" aria-hidden="true">
+      <span class="stamp-text">since 2026<br>Seoul · 시흥</span>
+    </div>
   </div>
 </section>
 
@@ -34,7 +39,9 @@ layout: default
         <img src="{{ '/assets/img/traveler-notebook.png' | relative_url }}" alt="" width="430" height="863" loading="lazy">
       </span>
       <a class="phone-shot shot-main" href="{{ '/traveler/' | relative_url }}" aria-label="〈여행자 키우기〉 게임 소개와 실제 화면 보기">
-        <img src="{{ '/assets/img/traveler-map.png' | relative_url }}" alt="〈여행자 키우기〉 서울 지도 화면" width="430" height="863">
+        <video class="phone-video" autoplay muted loop playsinline preload="metadata" width="430" height="863" poster="{{ '/assets/img/traveler-map.png' | relative_url }}" aria-hidden="true" tabindex="-1">
+          <source src="{{ '/assets/video/traveler-play.mp4' | relative_url }}" type="video/mp4">
+        </video>
       </a>
       <span class="phone-shot shot-side shot-right" aria-hidden="true">
         <img src="{{ '/assets/img/traveler-room.png' | relative_url }}" alt="" width="430" height="863" loading="lazy">
