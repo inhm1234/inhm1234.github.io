@@ -927,43 +927,42 @@
 
     if (id === 'head-explorer') {
       var ge = new Grid();
-      // 모자 아래 머리카락
+      // 모자 아래 머리카락 (챙 아래로 삐져나오는 앞머리)
       var fm2 = newMask();
-      maskH(fm2, 12, 9, 10); maskH(fm2, 12, 13, 14); maskH(fm2, 12, 17, 18); maskH(fm2, 12, 21, 22); maskH(fm2, 12, 25, 26);
-      maskH(fm2, 13, 9, 10); maskH(fm2, 13, 13, 14); maskH(fm2, 13, 21, 22); maskH(fm2, 13, 25, 26);
-      maskH(fm2, 14, 9, 10); maskH(fm2, 14, 25, 26);
+      maskH(fm2, 13, 9, 11); maskH(fm2, 13, 14, 16); maskH(fm2, 13, 19, 21); maskH(fm2, 13, 25, 27);
+      maskH(fm2, 14, 9, 11); maskH(fm2, 14, 25, 27);
       var fg2 = new Grid();
-      paintMask(fg2, fm2, hc, { shadowDepth: 1, highlightDepth: 1 });
+      paintMask(fg2, fm2, hc, { shadowDepth: 1, highlightDepth: 0, leftDepth: 0 });
+      fg2.set(10, 13, hc.highlight); fg2.set(20, 13, hc.highlight); fg2.set(26, 13, hc.highlight);
       fg2.outline(hc.outline);
       ge.over(fg2);
       // 모자 챙 + 크라운
       var hm = newMask();
-      maskH(hm, 2, 12, 23); maskH(hm, 3, 10, 25); maskH(hm, 4, 9, 26);
-      for (var hy = 5; hy <= 8; hy++) maskH(hm, hy, 8, 27);
-      maskH(hm, 9, 7, 28);
-      maskH(hm, 10, 4, 31); maskH(hm, 11, 3, 32); maskH(hm, 12, 4, 31);
+      maskH(hm, 1, 12, 23); maskH(hm, 2, 10, 25); maskH(hm, 3, 9, 26);
+      for (var hy = 4; hy <= 7; hy++) maskH(hm, hy, 8, 27);
+      maskH(hm, 8, 7, 28);
+      maskH(hm, 9, 4, 31); maskH(hm, 10, 3, 32); maskH(hm, 11, 4, 31);
       var ht = { base: '#c9a56d', shadow: '#a17c49', highlight: '#e6c78e' };
       var hg2 = new Grid();
       paintMask(hg2, hm, ht, { shadowDepth: 2, highlightDepth: 2, leftDepth: 1 });
       // 챙 아랫면
-      family(hg2, function (x, y) { return y === 12; }, ht, { base: '#a8834f', shadow: '#8c6a3d', highlight: '#b8935d' });
+      family(hg2, function (x, y) { return y === 11; }, ht, { base: '#a8834f', shadow: '#8c6a3d', highlight: '#b8935d' });
       // 모자 밴드
-      family(hg2, function (x, y) { return y === 8 && x >= 8 && x <= 27; }, ht, { base: '#8a5f3c', shadow: '#6b4528', highlight: '#a97c52' });
-      family(hg2, function (x, y) { return y === 9 && x >= 8 && x <= 24; }, ht, { base: '#7a5334', shadow: '#5e3c22', highlight: '#96704a' });
+      family(hg2, function (x, y) { return y === 7 && x >= 8 && x <= 27; }, ht, { base: '#8a5f3c', shadow: '#6b4528', highlight: '#a97c52' });
+      family(hg2, function (x, y) { return y === 8 && x >= 8 && x <= 24; }, ht, { base: '#7a5334', shadow: '#5e3c22', highlight: '#96704a' });
       // 버클
-      hg2.set(20, 8, '#ffd45c'); hg2.set(21, 8, '#ffd45c'); hg2.set(20, 9, '#d49a1a'); hg2.set(21, 9, '#d49a1a');
-      hg2.set(20, 8, '#fff0a8');
+      hg2.set(20, 7, '#fff0a8'); hg2.set(21, 7, '#ffd45c'); hg2.set(20, 8, '#d49a1a'); hg2.set(21, 8, '#d49a1a');
       hg2.outline(OUTLINE);
       ge.over(hg2);
       // 깃털 (모자 밴드에 꽂혀 오른쪽 위로 뻗음)
       var fe = new Grid();
-      var feather = [[24, 9], [24, 8], [25, 8], [25, 7], [25, 6], [26, 7], [26, 6], [26, 5], [27, 6], [27, 5], [27, 4], [28, 5], [28, 4], [28, 3], [29, 4], [29, 3], [29, 2], [30, 3], [30, 2], [31, 2], [31, 1]];
+      var feather = [[24, 8], [24, 7], [25, 7], [25, 6], [25, 5], [26, 6], [26, 5], [26, 4], [27, 5], [27, 4], [27, 3], [28, 4], [28, 3], [28, 2], [29, 3], [29, 2], [29, 1], [30, 2], [30, 1], [31, 1], [31, 0]];
       for (var fi = 0; fi < feather.length; fi++) fe.set(feather[fi][0], feather[fi][1], '#f3e3c2');
-      var fhi = [[25, 6], [26, 5], [27, 4], [28, 3]];
+      var fhi = [[25, 5], [26, 4], [27, 3], [28, 2]];
       for (fi = 0; fi < fhi.length; fi++) fe.set(fhi[fi][0], fhi[fi][1], '#fff8e8');
-      var ftip = [[29, 2], [30, 2], [31, 2], [31, 1], [30, 3], [29, 3]];
+      var ftip = [[29, 1], [30, 1], [31, 1], [31, 0], [30, 2], [29, 2]];
       for (fi = 0; fi < ftip.length; fi++) fe.set(ftip[fi][0], ftip[fi][1], '#8a5f3c');
-      var fquill = [[24, 9], [25, 8], [26, 6], [27, 5], [28, 4]];
+      var fquill = [[24, 8], [25, 7], [26, 5], [27, 4], [28, 3]];
       for (fi = 0; fi < fquill.length; fi++) fe.set(fquill[fi][0], fquill[fi][1], '#c9ad7c');
       fe.outline(OUTLINE);
       ge.over(fe);
