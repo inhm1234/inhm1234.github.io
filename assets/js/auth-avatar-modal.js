@@ -493,6 +493,13 @@
       var cls = item.id === 'default' ? '' : 'nc-' + item.id;
       return '<span class="av-color-swatch ' + cls + '">Aa</span>';
     }
+    if (category === 'hair_color') {
+      var tones = A.hairTones ? A.hairTones(item.id) : null;
+      if (tones) {
+        return '<span class="av-hair-swatch" aria-hidden="true" style="background:linear-gradient(135deg,' + tones.highlight + ' 0 33%,' + tones.base + ' 33% 66%,' + tones.shadow + ' 66%)"></span>';
+      }
+      return '<span class="av-color-swatch">Aa</span>';
+    }
     if (category === 'bubble') {
       var bcls = item.id === 'default' ? '' : 'bubble-' + item.id;
       return '<span class="av-bubble-swatch chat-item ' + bcls + '">안녕</span>';
@@ -697,6 +704,7 @@
       var equipped = isEquipped(current, it.id);
       var cls = 'av-item' + (selected ? ' is-selected' : '') + (!unlocked ? ' is-locked' : '') + (equipped ? ' is-equipped' : '');
       return '<button type="button" class="' + cls + '" data-action="select" data-cat="' + current + '" data-item="' + esc(it.id) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+        (it.isNew ? '<span class="av-new-badge">NEW</span>' : '') +
         '<span class="av-item-thumb">' + itemThumbHtml(current, it, previewCfg) + '</span>' +
         '<span class="av-item-name">' + esc(it.name) + '</span>' +
         '<span class="av-item-meta">' + (equipped ? '장착 중' : (unlocked ? (it.price > 0 ? '보유' : '무료') : it.price + 'P')) + '</span>' +
@@ -758,6 +766,8 @@
     var current = shopCategory;
     if (!A.ITEMS[current]) current = shopCategory = 'head';
     var items = A.ITEMS[current].filter(function (it) { return it.price > 0; });
+    // 신규 파츠(도트 엔진 업데이트)를 카테고리 맨 앞에 배치
+    items = items.slice().sort(function (a, b) { return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0); });
     var chips = cats.map(function (c) {
       return '<button type="button" class="av-cat-chip' + (c.key === current ? ' is-active' : '') + '" data-shop-cat="' + c.key + '">' + esc(c.label) + '</button>';
     }).join('');
@@ -776,6 +786,7 @@
           (affordable ? it.price + 'P 구매' : it.price + 'P · 부족') + '</button>';
       }
       return '<div class="shop-item' + (owned ? ' is-owned' : '') + (equipped ? ' is-equipped' : '') + '">' +
+        (it.isNew ? '<span class="av-new-badge">NEW</span>' : '') +
         '<span class="shop-item-thumb">' + itemThumbHtml(current, it, draft.avatar) + '</span>' +
         '<div class="shop-item-info">' +
           '<strong class="shop-item-name">' + esc(it.name) + '</strong>' +

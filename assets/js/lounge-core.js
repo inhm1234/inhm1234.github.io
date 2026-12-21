@@ -307,6 +307,12 @@
       line.appendChild(item);
       log.appendChild(line);
 
+      if (isNew) {
+        // 새 메시지 말풍선·아바타가 가볍게 통통 튀는 CSS 바운스 (잠시 뒤 클래스 제거)
+        line.classList.add('is-new');
+        window.setTimeout(function () { line.classList.remove('is-new'); }, 950);
+      }
+
       if (isNew || nearBottom) scrollToBottom();
       if (isNew) {
         try { onNewMessage(row, mine); } catch (e) {}
