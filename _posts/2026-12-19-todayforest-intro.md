@@ -4,10 +4,10 @@ title: "〈오늘의숲〉 — 물 주기 대신, 오늘을 남겨 키우는 기
 date: 2026-12-19 23:40:00 +0900
 categories: [쉴 곳들]
 tags: [오늘의숲, TodayForest, 웹앱, 1인개발]
-description: "하루 한 줄 일기로 나무를 키우는 무료 마음 기록 앱 〈오늘의숲〉. 혼자서도, 친구 한 명과도 숲을 돌보는 기록 정원이고, 오늘 잠시 멈췄던 서버를 다시 깨운 짧은 이야기도 함께 담았다. 설치 없이 브라우저에서 바로 쓴다."
+description: "하루 한 줄 감정 일기로 나무를 키우는 무료 힐링 게임 〈오늘의숲〉. 혼자서도, 친구 한 명과도 숲을 돌보는 기록 정원이고, 오늘 잠시 멈췄던 서버를 다시 깨운 짧은 이야기도 함께 담았다. 설치 없이 브라우저에서 바로 쓴다."
 image: /assets/img/og-todayforest.jpg
 ---
-**〈여행자 키우기〉**랑은 또 다른 결로, 예전에 만들어 지금도 굴러가는 웹앱 **〈오늘의숲〉**이 있다. 하루 한 줄 남기고 나무 한 그루 키우는 곳이다.
+**〈여행자 키우기〉**랑은 또 다른 결로, 예전에 만들어 지금도 굴러가는 웹앱 **〈오늘의숲〉**이 있다. 하루 한 줄 감정 일기를 남기고 나무 한 그루를 키우는 힐링 게임이다.
 
 **[오늘의숲 — todayforest.pages.dev](https://todayforest.pages.dev/)**
 
@@ -44,3 +44,5 @@ image: /assets/img/og-todayforest.jpg
 오늘 서버가 다시 살아난 것까지 확인했다. 한 줄 남기고 나무 한 그루 키워보고 싶으면 한번 들어와 보셔도 된다.
 
 <figure class="shot wide"><img src="/assets/img/todayforest-welcome.jpg" alt="첫 방문 손님맞이 장면" width="1200" height="591" loading="lazy"><figcaption>첫 방문 장면. 빛이 공터에 닿으면 '내 나무 심기'가 열린다.</figcaption></figure>
+
+드림보트 앱·서비스 모음에도 [「오늘의숲 — 감정 일기로 나무 키우는 힐링 게임 사이트」](https://dreamboat.kr/discover/today-forest-one-line-mood-garden-healing-web-game)로 소개되어 있다.
