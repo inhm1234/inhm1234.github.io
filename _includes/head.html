@@ -132,6 +132,51 @@
   "mainEntityOfPage": {"@type": "WebPage", "@id": {{ canonical | jsonify }}}
 }
 </script>
+{%- assign bc_category = nil -%}
+{%- assign bc_category_slug = nil -%}
+{%- for cat in page.categories -%}
+  {%- for c in site.data.categories -%}
+    {%- if c.name == cat -%}
+      {%- assign bc_category = cat -%}
+      {%- assign bc_category_slug = c.slug -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": {{ '/' | absolute_url | jsonify }}
+    },
+{%- if bc_category_slug %}
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ bc_category | jsonify }},
+      "item": {{ '/category/' | append: bc_category_slug | append: '/' | absolute_url | jsonify }}
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ page.title | jsonify }},
+      "item": {{ canonical | jsonify }}
+    }
+{%- else %}
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | jsonify }},
+      "item": {{ canonical | jsonify }}
+    }
+{%- endif %}
+  ]
+}
+</script>
 {% elsif page.layout == 'home' %}
 <script type="application/ld+json">
 {
