@@ -6,6 +6,8 @@ categories: [볼 것들]
 tags: [공공임대, LH청약플러스, GH청약센터, 청약알림, 마이홈포털]
 description: "LH·GH 공공임대 공고를 놓치지 않도록 정리한 확인법. LH청약플러스·GH청약센터·마이홈포털 청약 알림 설정과 직접 만든 GitHub Actions 자동 체크 봇 경험을 적었다."
 image: /assets/img/public-rental-alert-routine.png
+image_width: 1400
+image_height: 876
 ---
 가족이 사는 광명·시흥 쪽 공공임대 공고를 챙기려고 매일 LH청약플러스랑 GH청약센터를 들어갔다. 며칠 하다 보니 지쳤다. 공고는 정해진 날에만 올라오는 것도 아니고, 접수 기간은 짧고, 목록은 전국 단위라 눈으로 걸러내는 것도 일이다. 하루 놓치면 다음 회차까지 기다려야 하니 마음도 불안했다.
 

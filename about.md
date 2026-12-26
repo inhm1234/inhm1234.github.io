@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "소개"
-description: "상상둥의 작업실에 오신 것을 환영합니다."
+description: "1인 개발자 상상둥(IHM Studio)이 무엇을 만들고 운영하는지, 〈여행자 키우기〉·〈오늘의숲〉·〈촉감런〉·〈오늘의 운세코드〉와 연락처를 정리한 소개 페이지입니다."
 permalink: /about/
 ---
 안녕하세요, 1인 개발자 **상상둥 (IHM Studio)** 입니다.

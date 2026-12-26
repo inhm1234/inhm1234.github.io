@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "전체 글"
-description: "작업실에 올라온 모든 글을 시간순으로 모았습니다."
+description: "상상둥의 작업실에 올라온 전체 글 목록입니다. 힐링 웹게임 소개, 생활 정보, 개발 기록을 시간순으로 모았습니다."
 permalink: /posts/
 ---
 {%- assign current_year = "" -%}

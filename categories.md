@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "카테고리"
-description: "작업실에 쌓인 글을 주제별로 모아 봅니다."
+description: "상상둥의 작업실 글을 볼 것들(생활·나들이·IT 정보), 나눌 것들(바로 쓰는 팁·도구), 쉴 곳들(가벼운 이야기·게임 체험) 세 갈래로 모아 둔 페이지입니다."
 permalink: /categories/
 ---
 {% for cat in site.data.categories %}
