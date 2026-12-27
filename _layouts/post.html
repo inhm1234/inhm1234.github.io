@@ -26,6 +26,7 @@ layout: default
 
   <div class="post-body wrap-narrow">
     {{ content }}
+    {% if page.todayforest_cta %}{% include todayforest-cta.html %}{% endif %}
   </div>
 
   <footer class="wrap-narrow post-footer">
