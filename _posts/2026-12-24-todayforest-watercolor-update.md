@@ -43,4 +43,4 @@ image: /assets/img/og-todayforest.jpg
 
 새로운 걸 더 얹는 것보다, 이미 보이는 것들이 같은 결로 살아 움직이게 하는 쪽이 훨씬 중요하다는 걸 이번에 다시 느꼈다.
 
-게임 소개는 [첫 소개 글](/blog/2026/12/19/todayforest-intro/)에, 웹게임 이미지를 70MB에서 6.7MB로 줄인 기록은 [이 글](/blog/2026/12/22/webgame-asset-optimization-60fps/)에 있다. 로그인 없이도 [오늘의숲 맛보기](https://todayforest.pages.dev/app.html?guestPreview=1)로 정원을 바로 열어볼 수 있다.
+게임 소개는 [첫 소개 글](/blog/2026/12/19/todayforest-intro/)에, 웹게임 이미지를 70MB에서 6.7MB로 줄인 기록은 [이 글](/blog/2026/12/22/webgame-asset-optimization-60fps/)에 있다. 운영하며 달라진 점은 [오늘의숲 운영 기록](https://todayforest.pages.dev/updates)에 날짜별로 적어 둔다. 로그인 없이도 [오늘의숲 맛보기](https://todayforest.pages.dev/app.html?guestPreview=1)로 정원을 바로 열어볼 수 있다.
