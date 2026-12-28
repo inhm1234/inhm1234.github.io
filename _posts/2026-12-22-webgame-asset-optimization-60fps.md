@@ -7,7 +7,7 @@ tags: [웹게임, 최적화, 오늘의숲]
 description: "웹게임 〈오늘의숲〉 이미지 70MB를 6.7MB로 줄이고 240그루 공유 월드를 모바일 60fps로 돌린 기록. WebP 변환, 안 쓰는 이미지 빼기, defer 지연 로드, translate3d·가상화를 실제 수치와 함께 정리했다."
 image: /assets/img/og-todayforest.jpg
 ---
-**〈오늘의숲〉**에 다른 사람 나무를 구경하는 공유 월드 「모두의 숲」을 붙이면서, 배포 폴더 `dist/assets`가 70MB가 돼 있었다. 폰에서 열어보니 화면을 끌 때마다 뚝뚝 끊겼다. 그걸 6.67MB로 줄이고, 240그루가 있는 숲도 모바일에서 60fps가 나오게까지 고친 과정이다. 실제로 써먹은 것 위주로 적어둔다.
+**〈오늘의숲〉**에 다른 사람 나무를 구경하는 공유 월드 「모두의 숲」을 붙이면서, 배포 폴더 `dist/assets`가 70MB가 돼 있었다. 폰에서 열어보니 화면을 끌 때마다 뚝뚝 끊겼다. 그걸 6.67MB로 줄이고, 240그루가 있는 숲도 모바일에서 60fps가 나오게까지 고친 과정이다. 실제로 써먹은 것 위주로 적어 둔다.
 
 **[오늘의숲 — todayforest.pages.dev](https://todayforest.pages.dev/)** · **[로그인 없이 맛보기](https://todayforest.pages.dev/app.html?guestPreview=1)**
 
