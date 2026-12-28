@@ -166,6 +166,8 @@ img, video, svg { max-width: 100%; height: auto; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
+  padding: 3px 0;
   color: var(--ink);
   flex-shrink: 0;
 }
@@ -550,7 +552,17 @@ a.shot-main:hover { transform: translateY(-4px); }
   font-size: clamp(1.4rem, 3vw, 1.75rem);
   letter-spacing: -0.01em;
 }
-.more-link { font-size: 0.88rem; font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 4px;
+  margin: -6px -4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
 .more-link:hover { text-decoration: underline; }
 
 .empty {
@@ -604,6 +616,8 @@ a.shot-main:hover { transform: translateY(-4px); }
   line-height: 1.5;
   white-space: nowrap;
 }
+/* 누를 수 있는 카테고리 알약은 터치 영역을 넉넉히(36px) */
+a.pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0.34rem 0.78rem; }
 a.pill:hover { filter: brightness(0.96); }
 .pill-soft { background: var(--bg-soft); color: var(--ink-soft); }
 
@@ -624,8 +638,11 @@ a.pill:hover { filter: brightness(0.96); }
 }
 
 .post-card-more {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
   margin-top: auto;
-  padding-top: 4px;
+  padding: 4px 0 2px;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent-ink);
@@ -797,6 +814,9 @@ a.pill:hover { filter: brightness(0.96); }
 .post-body figure.shot img { display: block; width: 100%; max-width: 320px; margin: 0 auto; }
 .post-body figure.shot.mid img { max-width: 480px; }
 .post-body figure.shot.wide img { max-width: 660px; }
+.post-body figure.shot video { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-soft); }
+.post-body figure.shot.mid video { max-width: 480px; }
+.post-body figure.shot.wide video { max-width: 660px; }
 .post-body figure.shot figcaption { margin-top: 8px; font-size: 0.84rem; line-height: 1.55; color: var(--ink-faint); }
 .post-body hr { border: none; border-top: 1px dashed var(--line-strong); margin: 2.2em 0; }
 
@@ -874,7 +894,7 @@ a.post-nav-item:hover { border-color: var(--accent); transform: translateY(-2px)
 .post-nav-item.placeholder { visibility: hidden; border: none; background: none; }
 
 .post-back { margin: 0; font-size: 0.9rem; }
-.post-back a { color: var(--ink-soft); font-weight: 600; }
+.post-back a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; margin: 0 -4px; color: var(--ink-soft); font-weight: 600; }
 .post-back a:hover { color: var(--accent); }
 
 /* ---------- Traveler / about / lists ---------- */
@@ -995,7 +1015,7 @@ a.post-nav-item:hover { border-color: var(--accent); transform: translateY(-2px)
 .footer-contact a:hover { color: var(--accent); }
 
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; }
-.footer-links a { color: var(--ink-soft); font-weight: 600; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink-soft); font-weight: 600; }
 .footer-links a:hover { color: var(--accent); }
 
 .footer-bottom {
@@ -3070,4 +3090,49 @@ html[data-theme="dark"] .auth-modal { box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62
   font-size: 0.82rem;
   line-height: 1.65;
   color: var(--ink-faint);
+}
+
+/* ---------- 채팅 날짜 구분선 (쉼터 · 플로팅 위젯 공용) ---------- */
+.chat-date-sep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  flex-shrink: 0;
+  margin: 4px 0 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-faint);
+}
+.chat-date-sep::before,
+.chat-date-sep::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--line);
+}
+.chat-date-sep span { flex-shrink: 0; white-space: nowrap; }
+.chat-widget-log .chat-date-sep { margin: 2px 0 0; font-size: 0.66rem; gap: 6px; }
+
+/* ---------- 모바일 채팅 런처 컴팩트화 (2026-12-28) ---------- */
+@media (max-width: 760px) {
+  .chat-widget-launcher {
+    position: relative;
+    gap: 6px;
+    padding: 8px 13px 8px 8px;
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+  .chat-widget-launcher:hover { transform: none; }
+  .chat-widget-launcher-avatar { width: 26px; height: 26px; }
+  .chat-widget-launcher-label-full,
+  .chat-widget-launcher-points,
+  .chat-widget-launcher-meta { display: none; }
+  .chat-widget-unread {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    box-shadow: 0 1px 4px rgba(84, 60, 34, 0.28);
+  }
 }

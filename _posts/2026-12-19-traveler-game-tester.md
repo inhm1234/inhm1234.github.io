@@ -22,7 +22,7 @@ pin: true
 
 여행자는 고른 동네에 머물면서 그 동네 장면을 모은다. 골목 낮잠 고양이, 광장 비둘기, 한강 오리배, 노을 버스킹 같은 거다. 앱을 닫아도 여행은 계속된다. 다시 열면 "다녀왔어요" 하면서 그날 이야기 몇 장면을 보여준다. 가방을 하나씩 열어 가져온 걸 확인하고, 동네별 수첩 빈칸을 채우면 된다.
 
-<figure class="shot"><img src="/assets/img/traveler-notebook.png" alt="여행 수첩 화면"><figcaption>여행 수첩. 아직 못 만난 장면은 ???로 비어 있다.</figcaption></figure>
+<figure class="shot"><img src="/assets/img/traveler-notebook.webp" alt="여행 수첩 화면"><figcaption>여행 수첩. 아직 못 만난 장면은 ???로 비어 있다.</figcaption></figure>
 
 같은 곳에 자주 가면 '아는 곳 → 단골 → 단골집 주인'이 된다. 단골이 되면 동네 사람들이 먼저 알아본다.
 
@@ -42,7 +42,7 @@ pin: true
 
 3일째에 게임 안 **'방' 탭 → '기록 보내기'**로 플레이 기록을 보내주면 된다. 이름·연락처·위치 같은 개인정보는 기록되지 않는다.
 
-<figure class="shot"><img src="/assets/img/traveler-room.png" alt="방 탭 화면"><figcaption>'방' 탭 맨 아래에 있는 노란 '기록 보내기' 버튼.</figcaption></figure>
+<figure class="shot"><img src="/assets/img/traveler-room.webp" alt="방 탭 화면"><figcaption>'방' 탭 맨 아래에 있는 노란 '기록 보내기' 버튼.</figcaption></figure>
 
 짧은 질문 3개도 같이 답해주면 고맙겠다.
 

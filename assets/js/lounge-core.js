@@ -47,6 +47,28 @@
     return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
   }
 
+  /* 날짜 구분선용 — 기기 시간대 기준 하루 키(YYYY-MM-DD)와 표시 문구 */
+  function dayKeyOfDate(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function dayKey(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return dayKeyOfDate(d);
+  }
+
+  function fmtDateLabel(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var base = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    var now = new Date();
+    if (dayKeyOfDate(d) === dayKeyOfDate(now)) return base + ' · 오늘';
+    var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    if (dayKeyOfDate(d) === dayKeyOfDate(yest)) return base + ' · 어제';
+    return base;
+  }
+
   function errText(error) {
     var msg = error && error.message ? String(error.message) : '';
     if (!msg || /Failed to fetch|NetworkError|Load failed|fetch failed/i.test(msg)) {
@@ -212,6 +234,7 @@
     var emptyText = options.emptyText || '아직 대화가 없어요. 먼저 한마디 건네 보세요.';
 
     var seen = {};
+    var lastDateKey = null;
     var cooldownUntil = 0;
     var presenceChannel = null;
     var onlineCount = 0;
@@ -266,6 +289,20 @@
 
       var nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
 
+      // 날짜가 바뀌는 자리에 구분선을 넣어 시각만 보여 순서가 뒤섞여 보이던 문제를 막는다.
+      var dateKey = dayKey(row.created_at);
+      if (dateKey && dateKey !== lastDateKey) {
+        var sep = document.createElement('div');
+        sep.className = 'chat-date-sep';
+        sep.setAttribute('role', 'separator');
+        sep.setAttribute('aria-label', fmtDateLabel(row.created_at));
+        var sepText = document.createElement('span');
+        sepText.textContent = fmtDateLabel(row.created_at);
+        sep.appendChild(sepText);
+        log.appendChild(sep);
+        lastDateKey = dateKey;
+      }
+
       var AS = global.AvatarSystem;
       var nick = row.nickname || '손님';
       var mine = isMineRow(row);
@@ -294,6 +331,7 @@
       if (nameColor) who.className = nameColor;
       var time = document.createElement('time');
       time.dateTime = row.created_at || '';
+      time.title = fmtDateTime(row.created_at);
       time.textContent = fmtTime(row.created_at);
       head.appendChild(who);
       head.appendChild(time);
@@ -339,6 +377,7 @@
       var rows = (res.data || []).slice().reverse();
       if (log) log.innerHTML = '';
       seen = {};
+      lastDateKey = null;
       rows.forEach(function (r) { addChatMessage(r, false); });
       ensureEmpty();
       scrollToBottom();
