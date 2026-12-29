@@ -213,7 +213,13 @@
   "description": {{ meta_desc | jsonify }},
   "url": {{ canonical | jsonify }},
   "inLanguage": "ko-KR",
-  "isPartOf": {"@type": "WebSite", "name": {{ site.title | jsonify }}, "url": {{ site.url | jsonify }}}
+  "isPartOf": {"@type": "WebSite", "name": {{ site.title | jsonify }}, "url": {{ site.url | jsonify }}}{% if page_ld_type == 'ProfilePage' %},
+  "mainEntity": {
+    "@type": "Person",
+    "name": "인형민",
+    "url": "https://inhm1234.github.io/about/",
+    "sameAs": ["https://github.com/inhm1234"]
+  }{% endif %}
 }
 </script>
 {%- if page.layout == 'category' %}
