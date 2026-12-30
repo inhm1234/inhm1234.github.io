@@ -3085,6 +3085,25 @@ html[data-theme="dark"] .auth-modal { box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62
 .tf-cta .tf-cta-actions .btn-ghost:hover {
   color: var(--accent-ink);
 }
+.tf-cta .tf-cta-guides {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.tf-cta .tf-cta-guides strong {
+  color: var(--ink);
+}
+.tf-cta .tf-cta-guides a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tf-cta .tf-cta-guides a:hover,
+.tf-cta .tf-cta-guides a:focus-visible {
+  color: var(--accent-ink);
+}
 .tf-cta .tf-cta-note {
   margin: 0;
   font-size: 0.82rem;

@@ -2,14 +2,14 @@
 layout: post
 title: "〈오늘의숲〉 — 물 주기 대신, 오늘을 남겨 키우는 기록 정원"
 date: 2026-12-19 23:40:00 +0900
-last_modified_at: 2026-12-28 16:10:00 +0900
+last_modified_at: 2026-12-30 16:10:00 +0900
 categories: [쉴 곳들]
 tags: [오늘의숲, TodayForest, 웹앱, 1인개발]
 description: "하루 한 줄 감정 일기로 나무를 키우는 무료 힐링 웹게임 〈오늘의숲〉. 기록하면 풀숲의 반짝이는 빛을 눌러 기분에 맞는 장식을 받고 정원을 꾸민다. 2D·3D 모두의 숲에서 다른 사람 나무와 함께 걷고, 로그인 없이 맛보기도 된다. 2026년 12월 28일 기준으로 다시 정리했다."
 image: /assets/img/og-todayforest.jpg
 todayforest_cta: true
 ---
-<p class="post-update-note">2026년 12월 28일 다시 정리한 글이다. 처음 쓴 12월 19일에는 그날 잠깐 멈춰 있던 서버 이야기를 함께 담았는데, 그 뒤로 수채화 정원·5종 수종·3D 모두의 숲·UI 숨기기 같은 기능이 꽤 늘어서 본문을 새로 썼다.</p>
+<p class="post-update-note">2026년 12월 28일 다시 정리한 글이다. 처음 쓴 12월 19일에는 그날 잠깐 멈춰 있던 서버 이야기를 함께 담았는데, 그 뒤로 수채화 정원·5종 수종·3D 모두의 숲·UI 숨기기 같은 기능이 꽤 늘어서 본문을 새로 썼다. 12월 30일에는 새로 정리한 오늘의숲 가이드(한 줄 기록 가이드·나무와 숲·자주 묻는 질문)로 가는 링크를 덧붙였다.</p>
 
 **〈여행자 키우기〉**랑은 또 다른 결로, 예전에 만들어 지금도 굴러가는 웹앱 **〈오늘의숲〉**이 있다. 하루 한 줄 감정 일기를 남기고 나무 한 그루를 키우는 힐링 게임이다.
 
@@ -62,5 +62,7 @@ todayforest_cta: true
 정원 메뉴에는 **원오브텐**이라는 숫자 대전도 있다. 1부터 10까지 숫자카드와 +, −, ×, ÷로 결과값을 만들고, 남은 카드가 결과값에 더 가까운 쪽이 이기는 놀이이다. 다람쥐랑 연습하거나 친구·랜덤 상대와 해볼 수 있다. 나무 성장이랑은 상관없어서 안 해도 되고, 하고 싶을 때만 하면 된다. 진행 순서가 헷갈리면 [원오브텐 가이드](https://todayforest.pages.dev/one-of-ten-guide)에 차례대로 적어 두었다.
 
 처음 시작할 때 무엇을 누르면 되는지는 [오늘의숲 이용 가이드](https://todayforest.pages.dev/guide)에 정리해 두었다. 이 게임이 어떤 생각에서 시작됐는지는 [오늘의숲 소개](https://todayforest.pages.dev/whitepaper)에, 날마다 달라진 점은 [오늘의숲 운영 기록](https://todayforest.pages.dev/updates)에 날짜별로 적어 둔다.
+
+한 줄 기록을 어떻게 이어 가는지는 [한 줄 기록 가이드](https://todayforest.pages.dev/daily-note-guide)에, 수채화 나무 네 수종과 2D·3D 모두의 숲은 [나무와 숲](https://todayforest.pages.dev/trees-and-world)에, 로그인·저장·모바일 사용처럼 자주 묻는 질문은 [오늘의숲 자주 묻는 질문](https://todayforest.pages.dev/faq)에 모아 두었다.
 
 드림보트 앱·서비스 모음에도 [「오늘의숲 — 감정 일기로 나무 키우는 힐링 게임 사이트」](https://dreamboat.kr/discover/today-forest-one-line-mood-garden-healing-web-game)로 소개되어 있다.

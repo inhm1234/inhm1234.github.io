@@ -11,7 +11,7 @@ permalink: /about/
 ## 만든 것들
 
 - **〈여행자 키우기〉** — 전투 없이 서울을 걷는 방치형 여행 게임 (개발 중 시안) → [게임 소개 보기](/traveler/)
-- **〈오늘의숲〉** — 하루 마음 한 줄로 나무를 키우는 기록 정원 → [todayforest.pages.dev](https://todayforest.pages.dev/) · [오늘의숲 소개](https://todayforest.pages.dev/whitepaper)
+- **〈오늘의숲〉** — 하루 마음 한 줄로 나무를 키우는 기록 정원 → [todayforest.pages.dev](https://todayforest.pages.dev/) · [한 줄 기록 가이드](https://todayforest.pages.dev/daily-note-guide) · [나무와 숲](https://todayforest.pages.dev/trees-and-world) · [자주 묻는 질문](https://todayforest.pages.dev/faq) · [오늘의숲 소개](https://todayforest.pages.dev/whitepaper)
 - **〈촉감런〉** — 말랑·왁스·뽁뽁이 재질을 건너뛰는 ASMR 점프 게임 → [해보기](/Tactile-Run/)
 - **〈오늘의 운세코드〉** — 생년월일로 보는 오늘의 운세 리포트 → [오늘 운세 보기](/neon_oracle/)
 
