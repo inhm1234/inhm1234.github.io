@@ -9,6 +9,15 @@ image: /assets/img/public-rental-alert-routine.png
 image_width: 1400
 image_height: 876
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">누구에게</span><span>LH·GH 공공임대 공고를 놓치기 싫은 사람</span></li>
+    <li><span class="post-tldr-key">알림 받는 법</span><span>LH청약플러스 <strong>관심공고 알리미</strong> · GH <strong>분양(임대) SMS</strong> · 마이홈포털 <strong>관심 지역 알림</strong> — 모두 무료</span></li>
+    <li><span class="post-tldr-key">공식 링크</span><span class="post-tldr-links"><a href="https://apply.lh.or.kr" target="_blank" rel="noopener">LH청약플러스</a><a href="https://apply.gh.or.kr" target="_blank" rel="noopener">GH청약센터</a><a href="https://www.myhome.go.kr/" target="_blank" rel="noopener">마이홈포털</a></span></li>
+  </ul>
+</div>
+
 가족이 사는 광명·시흥 쪽 공공임대 공고를 챙기려고 매일 LH청약플러스랑 GH청약센터를 들어갔다. 며칠 하다 보니 지쳤다. 공고는 정해진 날에만 올라오는 것도 아니고, 접수 기간은 짧고, 목록은 전국 단위라 눈으로 걸러내는 것도 일이다. 하루 놓치면 다음 회차까지 기다려야 하니 마음도 불안했다.
 
 그래서 먼저 공식 알림부터 켜 봤고, 나중에는 새 공고만 골라 받는 작은 봇을 직접 만들었다. 순서대로 적어 둔다.
