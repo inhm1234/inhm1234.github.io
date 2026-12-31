@@ -2,6 +2,7 @@
 layout: post
 title: "2027년 최저임금 시급 10,700원, 주휴수당 포함 월급과 세후 실수령액 계산"
 date: 2026-12-27 09:10:00 +0900
+last_modified_at: 2026-12-31 16:25:00 +0900
 categories: [볼 것들]
 tags: [2027최저임금, 최저임금계산, 주휴수당, 4대보험, 세후월급]
 description: "2027년 최저임금은 시급 10,700원, 인상률 3.68%. 주휴수당 포함 월급 2,236,300원과 2027년 4대보험 요율로 계산한 세후 차감액을 정리했다. 수습 감액 기준도 함께."
@@ -10,6 +11,15 @@ image_width: 1200
 image_height: 630
 image_alt: "2027년 최저임금 시급 10,700원, 일급 85,600원, 주휴수당 포함 월 환산 2,236,300원 요약 카드"
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">시급</span><span>2027년 1월 1일부터 <strong>10,700원</strong> · 2026년 10,320원보다 380원(3.68%) 인상</span></li>
+    <li><span class="post-tldr-key">월 환산</span><span>하루 8시간 85,600원 · 주 40시간(주휴 8시간 포함 월 209시간) <strong>월 2,236,300원</strong></span></li>
+    <li><span class="post-tldr-key">4대보험 후</span><span>4대보험 223,512원 빼면 <strong>2,012,788원</strong>(근로소득세 제외) · 수습 3개월 이내 10% 감액 시 9,630원</span></li>
+  </ul>
+</div>
+
 연말에 내년에 달라지는 것들부터 하나씩 다시 보고 있다. 그중 제일 먼저 눈에 들어오는 건 최저임금이다. 2027년 1월 1일부터 적용되는 최저임금은 시급 10,700원이다. 2026년 10,320원에서 380원 올랐고, 인상률은 3.68%다. 시급만 보면 실감이 잘 안 나서 월급으로 바꾸고 4대보험 떼는 것까지 직접 계산해 봤다.
 
 숫자의 근거는 고용노동부 고시 제2026-60호(2026년 8월 5일)다. [최저임금위원회 공지](https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774)와 [국가법령정보센터 고시 원문](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283564)을 2026년 12월 27일에 열어 확인했다. 적용 기간은 2027년 1월 1일부터 12월 31일까지다.
