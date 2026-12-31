@@ -11,6 +11,14 @@ image_width: 1200
 image_height: 630
 image_alt: "2027년 1월 1일 시흥 해돋이 요약 — 일출 07:47~48분, 해 뜨는 방향 동남동 약 119도, 아침 -8도 바람 39~43km/h, 12월 31일 일몰 17:25, 오이도 간조 04:50·만조 11:09, 도착 목표 07:00~07:15"
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">일출 시각</span><span>2027년 1월 1일 <strong>오전 7시 47~48분</strong>(한국천문연구원) · 해는 동남동 약 119°에서 · 7시 00~15분에 도착하면 여명부터</span></li>
+    <li><span class="post-tldr-key">추천 명소</span><span><strong>거북섬 마리나 경관브릿지</strong>(24시간·무료, 조명 17:30~07:30) · <strong>오이도 빨강등대</strong> · 미생의 다리 · 옥구정 · 소래산 — 다섯 곳 모두 상시 개방, 공식 행사 없음</span></li>
+    <li><span class="post-tldr-key">주차·방한</span><span>오이도 해양단지 공영주차장 20:01~09:59 무료, 오이도 노상 1·2구역·조가비광장 <strong>1월 1~14일 무료</strong> · 아침 <strong>-11°C·강풍</strong>(12/29 예보 -8°C·바람 39~43km/h) — 장갑·모자·핫팩·바람막이 필수, 만조 11:09라 갯벌 출입 금지</span></li>
+  </ul>
+</div>
 
 새해 첫날 해를 보러 동해까지 갈 필요는 없다고들 하는데, 올해는 시흥에서 볼까 하고 12월 29일 오전에 직접 찾아봤다. 결론부터 적으면 2027년 1월 1일 시흥의 일출은 오전 7시 47~48분이다.
 
