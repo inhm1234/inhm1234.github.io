@@ -2,6 +2,7 @@
 layout: post
 title: "컴활 1급 필기 과목·배점·합격 기준, 2027년 새 출제기준과 공부 순서"
 date: 2026-12-31 09:00:00 +0900
+last_modified_at: 2026-12-31 16:15:00 +0900
 categories: [볼 것들]
 tags: [컴활1급필기, 컴퓨터활용능력1급, 컴활1급공부법, 컴활1급일정, 2027컴활]
 description: "컴활 1급 필기는 3과목 60문항 60분, 과목당 40점·평균 60점이 합격선이다. 2027년 1월부터 적용되는 AI 기초·Windows 11 출제기준과 2027년 접수 일정, 공부 순서를 정리했다."
@@ -10,6 +11,14 @@ image_width: 1200
 image_height: 630
 image_alt: "컴활 1급 필기 요약 — 60문항 60분, 과목당 40점·평균 60점, 총 36문항, 2027년 접수 1월 4일·첫 시험 1월 8일, 2025년 합격률 26.9%, 응시료 20,500원"
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">시험 구성</span><span>3과목(컴퓨터 일반·스프레드시트·데이터베이스 일반) <strong>60문항·60분</strong></span></li>
+    <li><span class="post-tldr-key">합격 기준</span><span><strong>과목당 40점·평균 60점</strong> 이상(세 과목 36문항) · 실기는 70점 이상</span></li>
+    <li><span class="post-tldr-key">접수·변경</span><span><strong>1/4(월) 0시 접수</strong>, 첫 시험 1/8(금) · 1/1부터 Windows 11·AI 출제기준</span></li>
+  </ul>
+</div>
 
 12월 31일 아침에 내년 1월에 볼 컴활 접수 일정을 다시 열어 봤다. 2027년 접수는 1월 4일(월) 0시에 열리고, 서울과 전국 상공회의소 기준 첫 시험은 1월 8일(금)이다. 나흘 뒤가 접수 시작이다. 2026년 시험은 필기가 12월 29일, 실기가 12월 15일로 이미 끝났으니 지금부터 보는 시험은 전부 2027년 일정이다.
 
