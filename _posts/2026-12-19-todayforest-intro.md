@@ -2,7 +2,7 @@
 layout: post
 title: "〈오늘의숲〉 — 물 주기 대신, 오늘을 남겨 키우는 기록 정원"
 date: 2026-12-19 23:40:00 +0900
-last_modified_at: 2026-12-30 16:10:00 +0900
+last_modified_at: 2027-01-01 12:45:00 +0900
 categories: [쉴 곳들]
 tags: [오늘의숲, TodayForest, 웹앱, 1인개발]
 description: "하루 한 줄 감정 일기로 나무를 키우는 무료 힐링 웹게임 〈오늘의숲〉. 기록하면 풀숲의 반짝이는 빛을 눌러 기분에 맞는 장식을 받고 정원을 꾸민다. 2D·3D 모두의 숲에서 다른 사람 나무와 함께 걷고, 로그인 없이 맛보기도 된다. 2026년 12월 28일 기준으로 다시 정리했다."
@@ -15,7 +15,7 @@ todayforest_cta: true
 
 **[오늘의숲 — todayforest.pages.dev](https://todayforest.pages.dev/)**
 
-<figure class="shot wide"><img src="/assets/img/todayforest-home.webp" alt="오늘의숲 첫 화면 — '물 주기 대신, 마음을 남겨 숲을 키워요' 슬로건과 수채화 정원 그림, '모두의 숲 먼저 구경하기'·'한 줄로 30초 맛보기' 버튼" width="1280" height="800"><figcaption>오늘의숲 첫 화면. '물 주기 대신, 마음을 남겨 숲을 키워요'.</figcaption></figure>
+<figure class="shot wide"><img src="/assets/img/todayforest-home.webp" alt="오늘의숲 첫 화면 — '물 주기 대신, 마음을 남겨 숲을 키워요' 슬로건과 연분홍 꽃이 핀 수채화 벚나무 그림, '모두의 숲 먼저 구경하기'·'한 줄로 30초 맛보기' 버튼" width="1280" height="1160"><figcaption>오늘의숲 첫 화면. '물 주기 대신, 마음을 남겨 숲을 키워요'.</figcaption></figure>
 
 ## 어떤 곳이냐면
 
@@ -25,7 +25,7 @@ todayforest_cta: true
 
 남긴 마음은 나무 위에 열매로 달리지 않고, 정원 왼쪽 아래 **마음 열매 바구니**에 하나씩 모인다. 바구니를 누르면 그날의 기분과 한 줄을 하나씩 다시 꺼내 볼 수 있다. 정원 메뉴의 '내 나무 바꾸기'에서는 숲나무·벚나무·단풍나무·전나무·버드나무 다섯 종 가운데 하나로 나무를 바꿀 수 있고, 수종마다 잎과 꽃이 흔들리는 결이 다르다.
 
-<figure class="shot mid"><img src="/assets/img/todayforest-garden.webp" alt="수채화 톤의 〈오늘의숲〉 정원 — 꽃이 핀 나무 아래 들꽃과 장식이 놓여 있고, 왼쪽 아래 딸기 바구니에 마음 열매 개수 75가 적혀 있다" width="640" height="651" loading="lazy"><figcaption>지금의 정원. 남긴 마음은 왼쪽 아래 마음 열매 바구니에 모이고, 돌본 날 동안 받은 장식이 아래에 놓여 있다.</figcaption></figure>
+<figure class="shot mid"><img src="/assets/img/todayforest-garden.webp" alt="〈오늘의숲〉 맛보기 정원 — 연분홍 꽃이 활짝 핀 수채화 벚나무와 '첫 마음 기록 기념 · 기분에 어울리는 첫 장식 받기' 말풍선, 왼쪽 아래 딸기 바구니에 마음 열매 1이 적혀 있고 위에 '맛보기 나무 · 30일' 표시가 보인다" width="1120" height="1304" loading="lazy"><figcaption>지금(2027년 1월 1일 기준)의 정원. 벚나무를 고른 맛보기 정원에서 한 줄을 남긴 직후의 모습이다. 남긴 마음은 왼쪽 아래 마음 열매 바구니에 하나씩 모인다.</figcaption></figure>
 
 ## 기록하고 나면 풀숲에 빛이 생긴다
 

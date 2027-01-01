@@ -11,7 +11,7 @@ image: /assets/img/og-todayforest.jpg
 
 **[오늘의숲 — todayforest.pages.dev](https://todayforest.pages.dev/)** · **[로그인 없이 맛보기](https://todayforest.pages.dev/app.html?guestPreview=1)**
 
-<figure class="shot"><img src="/assets/img/todayforest-world-mobile.png" alt="모바일 〈오늘의숲〉 모두의 숲 화면 — 큰 나무와 1번~3번 숲 이동 칩, 이웃·숲 마음 게이지가 보인다" width="390" height="844"><figcaption>폰(390×844)에서 연 「모두의 숲」. 위에 이웃 수, 이번 주 숲 마음 게이지, 보낸 마음 수가 한 줄로 붙어 있다.</figcaption></figure>
+<figure class="shot"><img src="/assets/img/todayforest-world-mobile.png" alt="모바일 〈오늘의숲〉 모두의 숲 화면 — 수채화 벚나무와 숲나무가 핀 1번 숲, 위에 8그루의 숲·1번 숲·2번 숲 이동 칩과 숲 마음 6/50·겨울 시즌·함박눈 표시가 보이고 아래에 '내 나무 심기' 버튼이 있다" width="390" height="844"><figcaption>폰(390×844)에서 연 「모두의 숲」(2027년 1월 1일 기준 화면). 위에 지금 숲의 나무 수, 숲 마음 게이지(6/50), 겨울 시즌·함박눈 표시가 한 줄로 붙어 있다.</figcaption></figure>
 
 ## 70MB의 정체는 안 쓰는 이미지였다
 
@@ -25,7 +25,7 @@ image: /assets/img/og-todayforest.jpg
 
 바꾼 뒤에는 라이브에서 참조하는 에셋 103개를 하나씩 열어 200 응답이 오는지 봤다. 이미지 빼다가 경로 하나 잘못되면 게임이 조용히 깨지니까.
 
-<figure class="shot wide"><img src="/assets/img/todayforest-world-desktop.jpg" alt="데스크톱 〈오늘의숲〉 모두의 숲 화면 — 돌길 뜰, 개울가, 햇살 언덕, 달빛 숲 4구역에 나무와 소품이 놓여 있다" width="1280" height="800" loading="lazy"><figcaption>같은 숲을 데스크톱(1280×800)에서 본 모습. 이정표·등불·징검다리·꽃밭·벤치·버섯등은 구역마다 넣은 소품이다.</figcaption></figure>
+<figure class="shot wide"><img src="/assets/img/todayforest-world-desktop.jpg" alt="데스크톱 〈오늘의숲〉 모두의 숲 화면 — 돌길 뜰·개울가·햇살 언덕·달빛 숲 4구역에 수채화 벚나무와 숲나무, 개울·이정표·등불·벤치·꽃밭이 놓여 있고 위에 이웃 0·숲 마음 6/50·보낸 마음 0이 보인다" width="1280" height="800" loading="lazy"><figcaption>같은 숲을 데스크톱(1280×800)에서 본 모습(2027년 1월 1일 기준 화면). 이정표·등불·징검다리·꽃밭·벤치 같은 소품이 구역마다 놓여 있다.</figcaption></figure>
 
 ## 시작할 때 읽는 스크립트도 27개에서 20개로
 

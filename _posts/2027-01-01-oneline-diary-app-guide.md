@@ -78,7 +78,7 @@ todayforest_cta: true
 
 남긴 마음은 정원 왼쪽 아래 마음 열매 바구니에 하나씩 모이고, 바구니를 누르면 최근 마음부터 다시 꺼내 볼 수 있다. 30일을 채우면 꽃이 핀 첫 완성 나무가 된다.
 
-<figure class="shot mid"><img src="/assets/img/todayforest-record.webp" alt="오늘의숲 마음 남기기 화면 — 지금 기분은 어때요? 기분 선택 버튼과 오늘을 한 줄로 남겨볼까요? 입력칸, 내 마음 심기 버튼" width="760" height="760" loading="lazy"><figcaption>오늘의숲의 마음 남기기 화면. 기분을 고르고 한 줄을 적으면 그날의 기록이 나무의 성장이 된다.</figcaption></figure>
+<figure class="shot"><img src="/assets/img/todayforest-record.webp" alt="오늘의숲 맛보기 정원에서 한 줄을 남긴 직후의 화면 — 연분홍 꽃이 활짝 핀 수채화 벚나무와 '첫 마음 기록 기념 · 기분에 어울리는 첫 장식 받기' 말풍선, 왼쪽 아래 딸기 바구니에 마음 열매 1, 아래에 '오늘 마음 완료' 버튼" width="780" height="1688" loading="lazy"><figcaption>오늘의숲 맛보기 정원에서 한 줄을 남긴 직후의 화면. 기분을 고르고 한 줄을 적으면 그날의 기록이 나무의 성장이 된다.</figcaption></figure>
 
 ## 확인한 것과 못 한 것
 
