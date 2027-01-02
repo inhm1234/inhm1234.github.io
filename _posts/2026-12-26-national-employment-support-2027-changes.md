@@ -2,11 +2,20 @@
 layout: post
 title: "2027년 국민취업지원제도 달라지는 것, 구직촉진수당 월 65만원과 청년 첫취업지원제도 기준"
 date: 2026-12-26 09:05:00 +0900
+last_modified_at: 2027-01-02 16:25:00 +0900
 categories: [볼 것들]
 tags: [국민취업지원제도, 구직촉진수당, 청년첫취업지원제도, 고용24, 2027정책]
 description: "2027년 1월부터 국민취업지원제도 구직촉진수당이 월 60만원에서 65만원으로 오른다. 청년 첫취업지원제도(K-유스개런티) 기준과 고용24 신청 전 확인할 것들을 공식 자료로 정리했다."
 image: /assets/img/kua-2027-65man-card.png
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">수당 인상</span><span>2027년 1월부터 Ⅰ유형 구직촉진수당 <strong>월 65만원×최대 6개월(390만원)</strong></span></li>
+    <li><span class="post-tldr-key">청년 신설</span><span>청년 첫취업지원제도 <strong>취업경험 요건 폐지</strong> · Ⅰ유형 15~34세(병역 최대 37세) 중위 120% 이하</span></li>
+    <li><span class="post-tldr-key">가구 기준</span><span>2027년 기준 중위소득 <strong>6.70%↑</strong> · 2인 가구 60% 268.8만원 / 120% 537.7만원</span></li>
+  </ul>
+</div>
 연말이라 내년에 달라지는 것부터 하나씩 다시 보고 있다. 그중에 제일 가까운 게 국민취업지원제도다. 2027년 1월부터 크게 두 가지가 바뀐다. 구직촉진수당이 월 60만원에서 65만원으로 오르고, 그동안 국민취업지원제도 안에 있던 청년 칸이 '청년 첫취업지원제도(K-유스개런티)'로 따로 떨어져 나온다. 보도자료랑 공고문을 직접 열어 보면서 헷갈리는 부분만 적어 둔다.
 
 <figure class="shot wide"><img src="/assets/img/kua-2027-65man-card.png" alt="2027년 1월부터 달라지는 국민취업지원제도 요약 — 구직촉진수당 월 60만원에서 65만원, 청년 첫취업지원제도(K-유스개런티) 신설, 청년 첫취업 Ⅰ유형 소득·재산 기준, 참여수당 최대 25만원" width="1200" height="630"><figcaption>2027년 1월부터 바뀌는 것 네 가지. 출처는 고용노동부 보도자료와 2027년 민간위탁기관 모집 공고다.</figcaption></figure>

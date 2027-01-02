@@ -2,11 +2,20 @@
 layout: post
 title: "깃허브 블로그 방문자 집계, 화면 카운터 없이 GA4·서치콘솔·네이버 서치어드바이저 붙인 정리"
 date: 2026-12-25 09:05:00 +0900
+last_modified_at: 2027-01-02 16:25:00 +0900
 categories: [나눌 것들]
 tags: [GitHub Pages, GA4, 서치콘솔, 블로그 운영]
 description: "GitHub Pages 블로그에 화면 카운터 없이 GA4·서치콘솔·네이버 서치어드바이저를 무료로 붙인 기록. /?me=1로 내 방문 빼기, future: false 날짜 실수, sitemap.xml 확인까지 적었다."
 image: /assets/img/ga4-search-setup-checklist.png
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">무료 집계</span><span>화면 카운터 없이 <strong>GA4·구글 서치콘솔·네이버 서치어드바이저</strong> 3종 연동</span></li>
+    <li><span class="post-tldr-key">내 방문 제외</span><span><code>/?me=1</code> 접속으로 localStorage 저장 + <code>navigator.webdriver</code> 자동 차단</span></li>
+    <li><span class="post-tldr-key">핵심 팁</span><span><code>history.replaceState</code>로 URL 정리 · 배포 확인용 헤드리스 브라우저 오염 방지</span></li>
+  </ul>
+</div>
 블로그를 열고 나서 제일 궁금한 건 "오늘 몇 명이나 들어왔나"였다. 그런데 막상 그 숫자를 홈 화면에 크게 걸어 두고 싶지는 않았다. 하루에 두 명, 세 명 들어오는 숫자를 대문에 붙여 놓는 것도 그렇고, 화면에 카운터를 띄우려면 서버나 데이터베이스도 하나 더 붙여야 해서 번거로웠다.
 
 그래서 화면에는 아무것도 안 보이게 두고, 뒤에서 조용히 세는 쪽으로 정리했다. 깃허브 페이지스(GitHub Pages) 블로그에 GA4랑 구글 서치콘솔, 네이버 서치어드바이저를 무료로 붙인 순서를 적어 둔다. 직접 하면서 걸린 것들 위주다.

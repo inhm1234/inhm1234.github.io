@@ -2,11 +2,20 @@
 layout: post
 title: "시흥 실내 가볼만한곳 4곳, 겨울 운영시간과 요금·휴관일 정리"
 date: 2027-01-02 09:11:00 +0900
+last_modified_at: 2027-01-02 16:25:00 +0900
 categories: [볼 것들]
 tags: [시흥 실내 가볼만한곳, 해양생태과학관, 시흥오이도박물관, 시흥 겨울 나들이]
 description: "겨울에 바람 피해 다녀오기 좋은 시흥 실내 가볼만한곳 4곳(해양생태과학관, 시흥오이도박물관, 시흥에코센터, 벅스리움)의 운영시간·요금·휴관일을 2027년 1월 기준으로 정리했다."
 todayforest_cta: true
 ---
+<div class="post-tldr" role="note" aria-label="3줄 핵심 요약">
+  <p class="post-tldr-label">3줄 핵심 요약</p>
+  <ul class="post-tldr-list">
+    <li><span class="post-tldr-key">휴관일</span><span>4곳 모두 <strong>매주 월요일·1/1·설·추석 휴관</strong> · 벅스리움은 매월 1일도 휴관</span></li>
+    <li><span class="post-tldr-key">요금</span><span>오이도박물관 상설 무료 · 에코센터 <strong>시흥시민 무료</strong> · 해양생태과학관 성인 8,000원(시민 50%)</span></li>
+    <li><span class="post-tldr-key">주의점</span><span>벅스리움 <strong>12:00~13:30 점심 입장 중단</strong> · 에코센터 야외 에코카 12~2월 미운영</span></li>
+  </ul>
+</div>
 
 겨울에 시흥 바닷가 쪽은 바람이 생각보다 꽤 매섭다. 오이도나 거북섬에 잠깐 걸으러 갔다가도 금방 실내를 찾게 되는데, 시흥에도 겨울에 부담 없이 들어갈 수 있는 실내 전시관이 몇 곳 모여 있다.
 
